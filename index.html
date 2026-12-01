@@ -42,7 +42,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <script>
 const $=id=>document.getElementById(id),MM=0.3528;
 const SZ={A4:[210,297],A3:[297,420],A2:[420,594]};
-const HINT={select:'Clique ou arraste para selecionar (Shift soma). Arraste um item para movê-lo. Duplo clique edita texto.',line:'Clique nos pontos: a linha continua a partir do último. Espaço pausa; Enter, Esc ou botão direito termina. Shift ou F8 = ângulo reto.',poly:'Clique nos pontos. Duplo clique, Enter ou botão direito finaliza. Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
+const HINT={select:'Clique ou arraste para selecionar (Shift soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift = 15°). Duplo clique edita texto.',line:'Clique nos pontos: a linha continua a partir do último. Espaço pausa; Enter, Esc ou botão direito termina. Shift ou F8 = ângulo reto.',poly:'Clique nos pontos. Duplo clique, Enter ou botão direito finaliza. Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
 let items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null;
 const view={z:2,x:0,y:0},cv=$('cv'),ctx=cv.getContext('2d'),mc=document.createElement('canvas').getContext('2d');
 const dims=()=>{const[a,b]=SZ[$('sz').value];return $('or').value==='l'?[b,a]:[a,b]};
@@ -74,6 +74,8 @@ function hit(p){const tol=7/view.z;for(let i=items.length-1;i>=0;i--){const it=i
 
 function semi(a,c,m){const cx=(a[0]+c[0])/2,cy=(a[1]+c[1])/2,dx=c[0]-a[0],dy=c[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,s=((m[0]-cx)*nx+(m[1]-cy)*ny)<0?-1:1,th=Math.min(180,Math.max(10,+$('sa').value||90))*Math.PI/180,h=L/2*Math.tan(th/4);return[a,[cx+nx*s*h,cy+ny*s*h],c]}
 let snapInfo=null;
+function rotG(){let a=1e9,b=1e9,c=-1e9,d=-1e9;sel.forEach(it=>poly(it).forEach(q=>{a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}));
+ const rt=drag&&drag.k==='rot';return{b:[a,b,c,d],c:rt?drag.c:[(a+c)/2,(b+d)/2],h:rt?drag.h:[(a+c)/2,b-28/view.z]}}
 function stat(){let s=`X ${mouse[0].toFixed(1)}  Y ${mouse[1].toFixed(1)} mm`;
  if(snapInfo)s+=' ['+{end:'Ponta',mid:'Ponto médio',perp:'Perpendicular'}[snapInfo.k]+']';
  if(pts.length&&tool!=='text'){const l=pts[pts.length-1],dx=mouse[0]-l[0],dy=mouse[1]-l[1];s+=` — L ${Math.hypot(dx,dy).toFixed(1)} mm  ∠ ${((Math.atan2(-dy,dx)*180/Math.PI+360)%360).toFixed(1)}°`}
@@ -120,6 +122,8 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
   if(snapInfo.k==='end')c.rect(x-s,y-s,2*s,2*s);else if(snapInfo.k==='mid'){c.moveTo(x,y-s);c.lineTo(x+s,y+s);c.lineTo(x-s,y+s);c.closePath()}else{c.moveTo(x-s,y-s);c.lineTo(x-s,y+s);c.lineTo(x+s,y+s)}c.stroke();c.restore()}
  if(drag&&drag.k==='box'){c.save();c.strokeStyle=ac;c.lineWidth=1/view.z;c.setLineDash([4/view.z,3/view.z]);c.strokeRect(drag.a[0],drag.a[1],drag.b[0]-drag.a[0],drag.b[1]-drag.a[1]);c.restore()}
  c.restore()}
+ if(sel.size&&(tool==='select'||tool==='move')&&!(drag&&drag.k!=='rot'&&drag.k!=='vtx')){const g=rotG(),rt=drag&&drag.k==='rot';c.save();c.strokeStyle=ac;c.fillStyle='#fff';c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);c.strokeRect(g.b[0],g.b[1],g.b[2]-g.b[0],g.b[3]-g.b[1]);
+  c.setLineDash([]);c.beginPath();c.moveTo(g.c[0],rt?g.c[1]:g.b[1]);c.lineTo(g.h[0],g.h[1]);c.stroke();c.beginPath();c.arc(g.h[0],g.h[1],6/view.z,0,7);c.fill();c.stroke();c.restore()}
 
 function setTool(t){commitText();pts=[];space=false;tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  cv.style.cursor=t==='hand'?'grab':t==='select'||t==='move'?'default':'crosshair';msg(HINT[t]);draw()}
@@ -142,6 +146,7 @@ cv.addEventListener('pointerdown',e=>{
  if(e.button===2)return;
  const dr=DRAWT.includes(tool),p=dr?snapP(raw,e):raw,now=Date.now();
  if(tool==='select'||tool==='move'){
+  if(sel.size){const g=rotG();if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10/view.z){drag={k:'rot',c:g.c,r:Math.hypot(g.h[0]-g.c[0],g.h[1]-g.c[1]),a0:Math.atan2(raw[1]-g.c[1],raw[0]-g.c[0]),hA:Math.atan2(g.h[1]-g.c[1],g.h[0]-g.c[0]),h:g.h,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),rot:it.rot}))};draw();return}}
   if(sel.size===1&&!e.shiftKey){const it0=[...sel][0],i0=it0.t==='text'?-1:it0.p.findIndex(q=>Math.hypot(q[0]-raw[0],q[1]-raw[1])<9/view.z);if(i0>=0){drag={k:'vtx',it:it0,i:i0,saved:false};draw();return}}
   const h=hit(raw);
   if(h){if(e.shiftKey)sel.has(h)?sel.delete(h):sel.add(h);else if(!sel.has(h)){sel.clear();sel.add(h)}drag={k:'move',last:raw,saved:false}}
@@ -159,7 +164,11 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{const raw=toW(e);snapInfo=null;mouse=DRAWT.includes(tool)&&!space?snapP(raw,e):raw;
  $('st').textContent=`X ${mouse[0].toFixed(1)}  Y ${mouse[1].toFixed(1)} mm — ${HINT[tool]}`;
  stat();
- if(drag){if(drag.k==='vtx'){const it=drag.it,ref=it.t==='line'?it.p[1-drag.i]:it.p[drag.i?drag.i-1:1];if(!drag.saved){save();drag.saved=true}it.p[drag.i]=snapP(raw,e,it,ref)}
+ if(drag){if(drag.k==='rot'){const[cx,cy]=drag.c;let da=Math.atan2(raw[1]-cy,raw[0]-cx)-drag.a0;if(e.shiftKey)da=Math.round(da/(Math.PI/12))*(Math.PI/12);
+  if(!drag.saved&&Math.abs(da)>1e-6){save();drag.saved=true}
+  const c=Math.cos(da),s=Math.sin(da);drag.orig.forEach(o=>{o.it.p=o.p.map(q=>{const dx=q[0]-cx,dy=q[1]-cy;return[cx+dx*c-dy*s,cy+dx*s+dy*c]});if(o.it.t==='text')o.it.rot=o.rot+da});
+  drag.h=[cx+drag.r*Math.cos(drag.hA+da),cy+drag.r*Math.sin(drag.hA+da)];$('st').textContent='Giro: '+(-da*180/Math.PI).toFixed(1)+'° (Shift = passos de 15°)'}
+  else if(drag.k==='vtx'){const it=drag.it,ref=it.t==='line'?it.p[1-drag.i]:it.p[drag.i?drag.i-1:1];if(!drag.saved){save();drag.saved=true}it.p[drag.i]=snapP(raw,e,it,ref)}
   else if(drag.k==='pan'){view.x+=e.clientX-drag.x;view.y+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY}
   else if(drag.k==='move'){const dx=raw[0]-drag.last[0],dy=raw[1]-drag.last[1];
    if(!drag.saved&&(dx||dy)){save();drag.saved=true}
