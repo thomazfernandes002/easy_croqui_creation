@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mini CAD – Desenho técnico</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--bg:#f4f5f7;--fg:#1b1f24;--bd:#c9ced6;--bt:#fff;--ac:#1a6fe0;--ws:#d5d9df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f2329;--fg:#e8eaed;--bd:#3b424c;--bt:#2a2f37;--ac:#5b9bff;--ws:#14171b}}
@@ -33,6 +34,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <div class="g"><button data-t="move">Mover</button><input type="number" id="ang" value="90" style="width:58px" title="Ângulo (anti-horário)"><button id="rot">Girar ⟲</button>
 <button id="mh">Espelhar ↔</button><button id="mv">Espelhar ↕</button><label><input type="checkbox" id="cp"> manter original</label></div>
 <div class="g"><button id="un">Desfazer</button><button id="re">Refazer</button><button id="de">Excluir</button><button id="fit">Ajustar vista</button><label><input type="checkbox" id="sn" checked> Grade 5 mm</label><label><input type="checkbox" id="ort"> Ortogonal (F8)</label></div>
+<div class="g"><label>Base <input type="file" id="bgFile" accept="image/*,.pdf,application/pdf" style="max-width:210px"></label><button id="bgRemove">Remover base</button></div>
 <div class="g" style="border:0"><button id="dir">Pasta de saída…</button><button id="png">Exportar PNG</button><button id="pdf">Exportar PDF</button></div>
 </div>
 <div id="lp" style="display:none;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:5px 8px;border-bottom:1px solid var(--bd)"><b>Linha</b>
@@ -44,7 +46,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 const $=id=>document.getElementById(id),MM=0.3528;
 const SZ={A4:[210,297],A3:[297,420],A2:[420,594]};
 const HINT={arrow:'Clique na origem e depois na ponta da seta. Depois arraste os cantos da caixa para redimensionar e o círculo acima para girar 360°.',circle:'Clique no centro e depois em um ponto da borda. Depois arraste os cantos da caixa para redimensionar.',select:'Clique ou arraste para selecionar (Shift soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift = 15°). Duplo clique edita texto.',line:'Clique nos pontos: a linha continua a partir do último. Espaço pausa; Enter, Esc ou botão direito termina. Shift ou F8 = ângulo reto.',poly:'Clique nos pontos. Duplo clique, Enter ou botão direito finaliza. Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
-let items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null;
+let backgroundImage=null,backgroundName="",items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null;
 const view={z:2,x:0,y:0},cv=$('cv'),ctx=cv.getContext('2d'),mc=document.createElement('canvas').getContext('2d');
 const dims=()=>{const[a,b]=SZ[$('sz').value];return $('or').value==='l'?[b,a]:[a,b]};
 const msg=t=>$('st').textContent=t;
@@ -116,6 +118,7 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
  c.setTransform(d*view.z,0,0,d*view.z,d*view.x,d*view.y);
  c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=10*d;c.fillStyle='#fff';c.fillRect(0,0,w,h);c.shadowBlur=0;
+ if(backgroundImage){const iw=backgroundImage.width,ih=backgroundImage.height,scale=Math.min(w/iw,h/ih),bw=iw*scale,bh=ih*scale;c.drawImage(backgroundImage,(w-bw)/2,(h-bh)/2,bw,bh)}
  c.save();c.beginPath();c.rect(0,0,w,h);c.clip();
  if($('sn').checked&&view.z>=1.5){c.beginPath();for(let x=10;x<w;x+=10){c.moveTo(x,0);c.lineTo(x,h)}for(let y=10;y<h;y+=10){c.moveTo(0,y);c.lineTo(w,y)}
   c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1/view.z;c.stroke()}
@@ -259,11 +262,37 @@ async function saveFile(name,data,type){
  try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:name,data});msg('Arquivo salvo: '+name);return}}
  catch(e){if(e&&e.code==='declined')return msg('Exportação cancelada.')}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();msg('Arquivo gerado: '+name)}
+
+async function loadBackground(file){
+ if(!file)return;
+ try{
+  let img;
+  if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
+   if(!window.pdfjsLib)throw new Error("A biblioteca para abrir PDF não carregou. Verifique sua conexão.");
+   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   const data=new Uint8Array(await file.arrayBuffer()),pdf=await pdfjsLib.getDocument({data}).promise,page=await pdf.getPage(1);
+   const base=page.getViewport({scale:2}),canvas=document.createElement("canvas");canvas.width=Math.ceil(base.width);canvas.height=Math.ceil(base.height);
+   await page.render({canvasContext:canvas.getContext("2d"),viewport:base}).promise;
+   img=new Image();img.src=canvas.toDataURL("image/png");await img.decode();
+   backgroundName=file.name+" (página 1)";
+   msg("PDF carregado: primeira página de "+file.name+". Desenhe por cima normalmente.");
+  }else{
+   if(!file.type.startsWith("image/"))throw new Error("Selecione uma imagem ou um arquivo PDF.");
+   img=new Image();img.src=URL.createObjectURL(file);await img.decode();
+   backgroundName=file.name;msg("Imagem carregada: "+file.name+". Desenhe por cima normalmente.");
+  }
+  backgroundImage=img;draw();
+ }catch(err){msg("Não foi possível abrir o arquivo: "+(err.message||err))}
+}
+$("bgFile").addEventListener("change",e=>loadBackground(e.target.files[0]));
+$("bgRemove").onclick=()=>{backgroundImage=null;backgroundName="";$("bgFile").value="";msg("Imagem/PDF de fundo removido.");draw()};
+
 $('png').onclick=()=>{const[w,h]=dims(),k=150/25.4,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
- const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(k,k);items.forEach(it=>drawItem(x,it));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(k,k);if(backgroundImage){const iw=backgroundImage.width,ih=backgroundImage.height,scale=Math.min(w/iw,h/ih),bw=iw*scale,bh=ih*scale;x.drawImage(backgroundImage,(w-bw)/2,(h-bh)/2,bw,bh)}items.forEach(it=>drawItem(x,it));
  c.toBlob(b=>saveFile(fname()+'.png',b,'image/png'),'image/png')};
 $('pdf').onclick=()=>{if(!window.jspdf)return msg('A biblioteca de PDF não carregou.');
  const[w,h]=dims(),doc=new window.jspdf.jsPDF({orientation:w>h?'l':'p',unit:'mm',format:[w,h]});
+ if(backgroundImage){const iw=backgroundImage.width,ih=backgroundImage.height,scale=Math.min(w/iw,h/ih),bw=iw*scale,bh=ih*scale;doc.addImage(backgroundImage.toDataURL('image/png'),'PNG',(w-bw)/2,(h-bh)/2,bw,bh)}
  items.forEach(it=>{const[r,g,b]=rgb(it.color);
   if(it.t==='text'){doc.setTextColor(r,g,b);doc.setFontSize(it.size);const lh=it.size*MM*1.2,c=Math.cos(it.rot),s=Math.sin(it.rot);
    it.s.split('\n').forEach((l,i)=>doc.text(l,it.p[0][0]-s*i*lh,it.p[0][1]+c*i*lh,{angle:-it.rot*180/Math.PI,baseline:'top'}))}
