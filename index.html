@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Mini CAD – Desenho técnico</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -21,11 +21,28 @@ label{display:flex;gap:4px;align-items:center}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #ta{position:absolute;display:none;z-index:5;min-width:140px;min-height:36px;margin:0;padding:0;background:rgba(255,255,255,.92);color:#000;border:1px dashed #1a6fe0;border-radius:0;font-family:Arial,sans-serif;line-height:1.2;resize:both}
 #st{padding:4px 8px;border-top:1px solid var(--bd);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+button,label,select{touch-action:manipulation}
+#qb{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 8px;border-bottom:1px solid var(--bd);align-items:center}
+#bar.hid{display:none}
+label.tg{border:1px solid var(--bd);border-radius:5px;padding:4px 8px;background:var(--bt);cursor:pointer;position:relative}
+label.tg input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#pz.on{background:#e8a400;color:#000;border-color:#e8a400}
+#okt{position:absolute;display:none;z-index:6;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+@media (pointer:coarse){button,select,input:not([type=checkbox]){min-height:42px;font-size:15px}button{padding:6px 14px}label{font-size:14px;min-height:42px}label.tg{padding:6px 12px}input[type=checkbox]{width:22px;height:22px}input[type=color]{width:46px;height:42px}#qb,#bar{gap:8px 10px}}
 </style></head><body>
+<div id="qb">
+<div class="g"><button data-t="select">Selecionar</button><button data-t="line">Linha</button><button data-t="poly">Polilinha</button><button data-t="arc">Arco</button><button data-t="semi">Semi arco</button><button data-t="arrow">Seta</button><button data-t="circle">Círculo</button><button data-t="text">Texto</button><button data-t="hand">Mão</button></div>
+<div class="g"><button id="un">↶ Desfazer</button><button id="re">↷ Refazer</button><button id="de">Excluir</button><button id="fin" title="Finalizar linha/polilinha (Enter)">✔ Finalizar</button><button id="esc" title="Cancelar (Esc)">✖ Cancelar</button><button id="pz" title="Pausar para mover a vista (Espaço)">⏸ Pausar</button><label class="tg" title="Soma itens à seleção (equivale ao Shift)"><input type="checkbox" id="mu"> Multi-seleção</label></div>
+<div class="g"><label class="tg" title="Ligado: a próxima linha continua do último ponto (F2). Desligado: cada linha é independente."><input type="checkbox" id="ch" checked> 🔗 Encadear linhas</label><label class="tg" title="Ligado: encaixa em pontas, pontos médios e perpendiculares (F3). Alt = desliga temporariamente."><input type="checkbox" id="os" checked> 🧲 Ímã nos pontos</label><label class="tg"><input type="checkbox" id="ort"> Ortogonal (F8)</label><label class="tg"><input type="checkbox" id="sn" checked> Grade 5 mm</label></div>
+<div class="g" style="border:0"><button id="zo">－</button><button id="zi">＋</button><button id="fit">Ajustar vista</button><button id="mo">⚙ Mais</button></div>
+</div>
 <div id="bar">
 <div class="g"><label>Folha <select id="sz"><option>A4</option><option>A3</option><option>A2</option></select></label>
 <select id="or"><option value="p">Retrato</option><option value="l">Paisagem</option></select></div>
-<div class="g"><button data-t="select">Selecionar</button><button data-t="line">Linha</button><button data-t="poly">Polilinha</button><button data-t="arc">Arco</button><button data-t="semi">Semi arco</button><button data-t="arrow">Seta</button><button data-t="circle">Círculo</button><button data-t="text">Texto</button><button data-t="hand">Mão</button></div>
 <div class="g"><label>Cor <input type="color" id="col" value="#000000"></label>
 <label>Espessura <input type="number" id="lw" min="0.05" max="10" step="0.05" value="0.5" style="width:58px"> mm</label>
 <label>Texto <input type="number" id="fs" min="2" max="200" value="12" style="width:54px"> pt</label>
@@ -33,25 +50,28 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 <label>Linha <select id="ds"><option value="0">Contínua</option><option value="1">Tracejada</option><option value="2">Traço-ponto</option></select></label></div>
 <div class="g"><button data-t="move">Mover</button><input type="number" id="ang" value="90" style="width:58px" title="Ângulo (anti-horário)"><button id="rot">Girar ⟲</button>
 <button id="mh">Espelhar ↔</button><button id="mv">Espelhar ↕</button><label><input type="checkbox" id="cp"> manter original</label></div>
-<div class="g"><button id="un">Desfazer</button><button id="re">Refazer</button><button id="de">Excluir</button><button id="fit">Ajustar vista</button><label><input type="checkbox" id="sn" checked> Grade 5 mm</label><label><input type="checkbox" id="ort"> Ortogonal (F8)</label></div>
+<div class="g"><label title="Com tablet: a caneta desenha e o dedo move a vista (2 dedos = zoom). Ativa sozinho ao detectar a caneta."><input type="checkbox" id="fp"> Dedo move/zoom (caneta desenha)</label></div>
 <div class="g"><label>Base <input type="file" id="bgFile" accept="image/*,.pdf,application/pdf" style="max-width:210px"></label><button id="bgRemove">Remover base</button></div>
 <div class="g" style="border:0"><button id="dir">Pasta de saída…</button><button id="png">Exportar PNG</button><button id="pdf">Exportar PDF</button></div>
 </div>
 <div id="lp" style="display:none;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:5px 8px;border-bottom:1px solid var(--bd)"><b>Linha</b>
 <label>X1 <input type="number" id="lx" step="0.1" style="width:72px"></label><label>Y1 <input type="number" id="ly" step="0.1" style="width:72px"></label>
 <label>Comprimento <input type="number" id="ll" min="0.1" step="0.1" style="width:80px"> mm</label><label>Ângulo <input type="number" id="la" step="0.5" style="width:70px">°</label></div>
-<div id="wrap"><canvas id="cv"></canvas><textarea id="ta"></textarea></div>
+<div id="wrap"><canvas id="cv"></canvas><textarea id="ta"></textarea><button id="okt">✔ OK</button></div>
 <div id="st"></div>
 <script>
 const $=id=>document.getElementById(id),MM=0.3528;
 const SZ={A4:[210,297],A3:[297,420],A2:[420,594]};
-const HINT={arrow:'Clique na origem e depois na ponta da seta. Depois arraste os cantos da caixa para redimensionar e o círculo acima para girar 360°.',circle:'Clique no centro e depois em um ponto da borda. Depois arraste os cantos da caixa para redimensionar.',select:'Clique ou arraste para selecionar (Shift soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift = 15°). Duplo clique edita texto.',line:'Clique nos pontos: a linha continua a partir do último. Espaço pausa; Enter, Esc ou botão direito termina. Shift ou F8 = ângulo reto.',poly:'Clique nos pontos. Duplo clique, Enter ou botão direito finaliza. Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
-let backgroundImage=null,backgroundName="",items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null;
+const HINT={arrow:'Clique na origem e depois na ponta da seta. Depois arraste os cantos da caixa para redimensionar e o círculo acima para girar 360°.',circle:'Clique no centro e depois em um ponto da borda. Depois arraste os cantos da caixa para redimensionar.',select:'Toque ou arraste para selecionar (Shift ou Multi-seleção soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift ou Ortogonal = passos de 15°). Duplo toque edita texto.',line:'Toque/clique no início e no fim — ou arraste com a caneta. 🔗 Encadear ligado: a próxima linha continua do último ponto (✔ Finalizar/Enter encerra); desligado: cada linha é independente (bom p/ portas). 🧲 Ímã desligado = sem encaixe nos pontos (Alt também). Ortogonal = ângulo reto.',poly:'Toque/clique nos pontos. Duplo toque, ✔ Finalizar, Enter ou botão direito termina. ✖ Cancelar/Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse ou pinça com 2 dedos = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
+let backgroundImage=null,backgroundName="",items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null,pendText=null,dragStart=null,lastTap={it:null,t:0},penSeen=false;
 const view={z:2,x:0,y:0},cv=$('cv'),ctx=cv.getContext('2d'),mc=document.createElement('canvas').getContext('2d');
 const dims=()=>{const[a,b]=SZ[$('sz').value];return $('or').value==='l'?[b,a]:[a,b]};
 const msg=t=>$('st').textContent=t;
 const save=()=>{undo.push(JSON.stringify(items));redo=[]};
 const DRAWT=['line','poly','arc','semi','arrow','circle','text'];
+const coarse=matchMedia('(pointer:coarse)').matches,K=coarse?1.6:1,SH=e=>e.shiftKey||$('mu').checked,touches=new Map();
+const hideTa=()=>{$('ta').style.display='none';$('okt').style.display='none'};
+function setChk(id,v){const el=$(id);el.checked=v;el.dispatchEvent(new Event('change',{bubbles:true}))}
 
 function resize(){const r=$('wrap').getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
 function fit(){const r=$('wrap').getBoundingClientRect(),[w,h]=dims();view.z=Math.min((r.width-30)/w,(r.height-30)/h);view.x=(r.width-w*view.z)/2;view.y=(r.height-h*view.z)/2;draw()}
@@ -75,7 +95,7 @@ function arrowGeo(it){const[a,b]=it.p,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,
 const arrowPts=it=>{const G=arrowGeo(it);return[it.p[0],it.p[1],G.l,it.p[1],G.r]};
 function dashA(it){const w=it.w||.3;return it.dash===1?[3+3*w,1.5+1.5*w]:it.dash===2?[6+3*w,1.5+1.5*w,.5+w,1.5+1.5*w]:[]}
 function dseg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
-function hit(p){const tol=7/view.z;for(let i=items.length-1;i>=0;i--){const it=items[i];
+function hit(p){const tol=7*K/view.z;for(let i=items.length-1;i>=0;i--){const it=items[i];
  if(it.t==='text'){const[w,h]=tsz(it),dx=p[0]-it.p[0][0],dy=p[1]-it.p[0][1],c=Math.cos(it.rot),s=Math.sin(it.rot),lx=dx*c+dy*s,ly=-dx*s+dy*c;
   if(lx>=-tol&&lx<=w+tol&&ly>=-tol&&ly<=h+tol)return it}
  else{const q=poly(it);for(let j=0;j<q.length-1;j++)if(dseg(p,q[j],q[j+1])<tol+it.w/2)return it}}for(let i=items.length-1;i>=0;i--){const it=items[i];if(it.t==='circle'&&Math.hypot(p[0]-it.p[0][0],p[1]-it.p[0][1])<=Math.hypot(it.p[1][0]-it.p[0][0],it.p[1][1]-it.p[0][1]))return it}return null}
@@ -94,11 +114,11 @@ function updLine(){const lp=$('lp'),it=sel.size===1?[...sel][0]:null,ok=it&&it.t
  const[a,b]=it.p,dx=b[0]-a[0],dy=b[1]-a[1];$('lx').value=+a[0].toFixed(2);$('ly').value=+a[1].toFixed(2);$('ll').value=+Math.hypot(dx,dy).toFixed(2);$('la').value=+(Math.atan2(-dy,dx)*180/Math.PI).toFixed(2)}
 ['lx','ly','ll','la'].forEach(id=>$(id).onchange=()=>{const it=[...sel][0];if(!it||it.t!=='line')return;const L=+$('ll').value,A=+$('la').value*Math.PI/180,x=+$('lx').value,y=+$('ly').value;
  if(!(L>0))return;save();it.p=[[x,y],[x+L*Math.cos(A),y-L*Math.sin(A)]];draw()});
-function snapP(p,e,ex,ref){snapInfo=null;let best=null,bd=9/view.z,kind='';const r=ref||(pts.length?pts[pts.length-1]:null);
- for(const it of items){if(it===ex)continue;
+function snapP(p,e,ex,ref){snapInfo=null;let best=null,bd=9*K/view.z,kind='';const r=ref||(pts.length?pts[pts.length-1]:null),os=$('os').checked&&!(e&&e.altKey);
+ for(const it of (os?items:[])){if(it===ex)continue;
   for(const q of it.p){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=q;kind='end'}}
   if(it.t==='line'||it.t==='poly'){const q=it.p;for(let i=0;i<q.length-1;i++){const m=[(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2],d=Math.hypot(m[0]-p[0],m[1]-p[1]);if(d<bd){bd=d;best=m;kind='mid'}}}}
- if(!best&&r)for(const it of items){if(it===ex||(it.t!=='line'&&it.t!=='poly'))continue;const q=it.p;
+ if(os&&!best&&r)for(const it of items){if(it===ex||(it.t!=='line'&&it.t!=='poly'))continue;const q=it.p;
   for(let i=0;i<q.length-1;i++){const dx=q[i+1][0]-q[i][0],dy=q[i+1][1]-q[i][1],l=dx*dx+dy*dy;if(!l)continue;const t=((r[0]-q[i][0])*dx+(r[1]-q[i][1])*dy)/l;if(t<0||t>1)continue;
    const f=[q[i][0]+t*dx,q[i][1]+t*dy];if(Math.hypot(f[0]-r[0],f[1]-r[1])<1e-6)continue;const d=Math.hypot(f[0]-p[0],f[1]-p[1]);if(d<bd){bd=d;best=f;kind='perp'}}}
  if(best){snapInfo={p:best,k:kind};return[...best]}
@@ -126,7 +146,7 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
  const ac=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()||'#1a6fe0';
  sel.forEach(it=>{c.save();c.strokeStyle=ac;c.globalAlpha=.6;c.lineJoin='round';
   if(it.t==='text'){c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);path(c,tpoly(it));c.stroke()}
-  else{c.lineWidth=(it.w||.3)+3/view.z;path(c,poly(it));c.stroke();c.globalAlpha=1;c.fillStyle=ac;const s=8/view.z;if(it.t!=='circle')it.p.forEach(q=>c.fillRect(q[0]-s/2,q[1]-s/2,s,s))}
+  else{c.lineWidth=(it.w||.3)+3/view.z;path(c,poly(it));c.stroke();c.globalAlpha=1;c.fillStyle=ac;const s=8*K/view.z;if(it.t!=='circle')it.p.forEach(q=>c.fillRect(q[0]-s/2,q[1]-s/2,s,s))}
   c.restore()});
  if(pts.length){const col=$('col').value;c.save();c.strokeStyle=col;c.lineWidth=Math.max(+$('lw').value,1/view.z);c.setLineDash([4/view.z,3/view.z]);
   const q=(tool==='arc'&&pts.length===2)?arcPts([pts[0],pts[1],mouse]):(tool==='semi'&&pts.length===2)?arcPts(semi(pts[0],pts[1],mouse)):tool==='circle'?circPts({p:[pts[0],mouse]}):[...pts,mouse];path(c,q);c.stroke();c.restore()}
@@ -135,10 +155,10 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
  if(drag&&drag.k==='box'){c.save();c.strokeStyle=ac;c.lineWidth=1/view.z;c.setLineDash([4/view.z,3/view.z]);c.strokeRect(drag.a[0],drag.a[1],drag.b[0]-drag.a[0],drag.b[1]-drag.a[1]);c.restore()}
  c.restore()}
  if(sel.size&&(tool==='select'||tool==='move')&&!(drag&&!['rot','vtx','scl'].includes(drag.k))){const g=rotG(),rt=drag&&drag.k==='rot';c.save();c.strokeStyle=ac;c.fillStyle='#fff';c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);const P=10/view.z;c.strokeRect(g.b[0]-P,g.b[1]-P,g.b[2]-g.b[0]+2*P,g.b[3]-g.b[1]+2*P);
-  c.setLineDash([]);c.beginPath();c.moveTo(g.c[0],rt?g.c[1]:g.b[1]-P);c.lineTo(g.h[0],g.h[1]);c.stroke();c.beginPath();c.arc(g.h[0],g.h[1],7/view.z,0,7);c.fill();c.stroke();
-  crn().forEach(q=>{c.beginPath();c.rect(q[0]-5/view.z,q[1]-5/view.z,10/view.z,10/view.z);c.fill();c.stroke()});c.restore()}
+  c.setLineDash([]);c.beginPath();c.moveTo(g.c[0],rt?g.c[1]:g.b[1]-P);c.lineTo(g.h[0],g.h[1]);c.stroke();c.beginPath();c.arc(g.h[0],g.h[1],7*K/view.z,0,7);c.fill();c.stroke();
+  crn().forEach(q=>{c.beginPath();c.rect(q[0]-5*K/view.z,q[1]-5*K/view.z,10*K/view.z,10*K/view.z);c.fill();c.stroke()});c.restore()}
 
-function setTool(t){commitText();pts=[];space=false;tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+function setTool(t){commitText();pts=[];space=false;$('pz').classList.remove('on');tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  cv.style.cursor=t==='hand'?'grab':t==='select'||t==='move'?'default':'crosshair';msg(HINT[t]);draw()}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
 
@@ -146,41 +166,51 @@ function addItem(o){save();items.push(Object.assign({color:$('col').value,w:+$('
 function finishPoly(){if(tool==='poly'&&pts.length>=2)addItem({t:'poly',p:pts});pts=[];draw()}
 function openText(pos,it){const ta=$('ta'),sz=it?it.size:+$('fs').value;ed={pos,it};
  ta.style.left=view.x+pos[0]*view.z+'px';ta.style.top=view.y+pos[1]*view.z+'px';
- ta.style.fontSize=Math.max(10,sz*MM*view.z)+'px';ta.value=it?it.s:'';ta.style.display='block';setTimeout(()=>ta.focus(),0)}
-function commitText(){if(!ed)return;const v=$('ta').value,e=ed;ed=null;$('ta').style.display='none';
+ ta.style.fontSize=Math.max(coarse?16:10,sz*MM*view.z)+'px';ta.value=it?it.s:'';ta.style.display='block';const ok=$('okt');ok.style.left=Math.max(4,view.x+pos[0]*view.z)+'px';ok.style.top=Math.max(4,view.y+pos[1]*view.z-46)+'px';ok.style.display='block';ta.focus();setTimeout(()=>ta.focus(),0)}
+function commitText(){if(!ed)return;const v=$('ta').value,e=ed;ed=null;hideTa();
  if(e.it){save();if(v.trim())e.it.s=v;else{items.splice(items.indexOf(e.it),1);sel.delete(e.it)}}
  else if(v.trim()){save();items.push({t:'text',p:[e.pos],s:v,size:+$('fs').value,rot:0,color:$('col').value,w:.3})}
  draw()}
-$('ta').addEventListener('blur',commitText);
+$('ta').addEventListener('blur',commitText);$('okt').onclick=commitText;
 
 cv.addEventListener('pointerdown',e=>{
- commitText();cv.setPointerCapture(e.pointerId);const raw=toW(e);
+ commitText();cv.setPointerCapture(e.pointerId);const raw=toW(e);penCheck(e);
+ if(e.pointerType==='touch'&&$('fp').checked){if(drag&&!drag.touch)return;touches.set(e.pointerId,[e.clientX,e.clientY]);gesture();return}
+ if(touches.size){touches.clear();if(drag&&drag.touch)drag=null}
  if(e.button===1||space||tool==='hand'){drag={k:'pan',x:e.clientX,y:e.clientY};cv.style.cursor='grabbing';return}
  if(e.button===2)return;
  const dr=DRAWT.includes(tool),p=dr?snapP(raw,e):raw,now=Date.now();
  if(tool==='select'||tool==='move'){
-  if(sel.size){const g=rotG();if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10/view.z){drag={k:'rot',c:g.c,r:Math.hypot(g.h[0]-g.c[0],g.h[1]-g.c[1]),a0:Math.atan2(raw[1]-g.c[1],raw[0]-g.c[0]),hA:Math.atan2(g.h[1]-g.c[1],g.h[0]-g.c[0]),h:g.h,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),rot:it.rot}))};draw();return}}
-  if(sel.size){const g=rotG(),cs=crn(),tc=[[g.b[0],g.b[1]],[g.b[2],g.b[1]],[g.b[2],g.b[3]],[g.b[0],g.b[3]]];for(let i=0;i<4;i++)if(Math.hypot(raw[0]-cs[i][0],raw[1]-cs[i][1])<10/view.z){const an=tc[(i+2)%4];drag={k:'scl',an,d0:Math.hypot(cs[i][0]-an[0],cs[i][1]-an[1])||1,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),size:it.size}))};draw();return}}
-  if(sel.size===1&&!e.shiftKey){const it0=[...sel][0],i0=(it0.t==='text'||it0.t==='circle')?-1:it0.p.findIndex(q=>Math.hypot(q[0]-raw[0],q[1]-raw[1])<9/view.z);if(i0>=0){drag={k:'vtx',it:it0,i:i0,saved:false};draw();return}}
+  if(sel.size){const g=rotG();if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10*K/view.z){drag={k:'rot',c:g.c,r:Math.hypot(g.h[0]-g.c[0],g.h[1]-g.c[1]),a0:Math.atan2(raw[1]-g.c[1],raw[0]-g.c[0]),hA:Math.atan2(g.h[1]-g.c[1],g.h[0]-g.c[0]),h:g.h,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),rot:it.rot}))};draw();return}}
+  if(sel.size){const g=rotG(),cs=crn(),tc=[[g.b[0],g.b[1]],[g.b[2],g.b[1]],[g.b[2],g.b[3]],[g.b[0],g.b[3]]];for(let i=0;i<4;i++)if(Math.hypot(raw[0]-cs[i][0],raw[1]-cs[i][1])<10*K/view.z){const an=tc[(i+2)%4];drag={k:'scl',an,d0:Math.hypot(cs[i][0]-an[0],cs[i][1]-an[1])||1,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),size:it.size}))};draw();return}}
+  if(sel.size===1&&!SH(e)){const it0=[...sel][0],i0=(it0.t==='text'||it0.t==='circle')?-1:it0.p.findIndex(q=>Math.hypot(q[0]-raw[0],q[1]-raw[1])<9*K/view.z);if(i0>=0){drag={k:'vtx',it:it0,i:i0,saved:false};draw();return}}
   const h=hit(raw);
-  if(h){if(e.shiftKey)sel.has(h)?sel.delete(h):sel.add(h);else if(!sel.has(h)){sel.clear();sel.add(h)}drag={k:'move',last:raw,saved:false}}
+  if(h&&h.t==='text'&&lastTap.it===h&&now-lastTap.t<400){lastTap={it:null,t:0};sel.clear();sel.add(h);pendText={pos:h.p[0],it:h};syncProps();draw();return}
+  lastTap={it:h,t:now};
+  if(h){if(SH(e))sel.has(h)?sel.delete(h):sel.add(h);else if(!sel.has(h)){sel.clear();sel.add(h)}drag={k:'move',last:raw,saved:false}}
   else if(tool==='move'&&sel.size)drag={k:'move',last:raw,saved:false};
-  else{if(!e.shiftKey)sel.clear();drag={k:'box',a:raw,b:raw}}
+  else{if(!SH(e))sel.clear();drag={k:'box',a:raw,b:raw}}
   syncProps();draw();return}
  if(tool==='poly'&&pts.length&&now-lastDown[2]<350&&Math.hypot(e.clientX-lastDown[0],e.clientY-lastDown[1])<6){finishPoly();return}
  lastDown=[e.clientX,e.clientY,now];
- if(tool==='text'){openText(p);return}
- pts.push(p);
- if(tool==='line'&&pts.length===2){addItem({t:'line',p:pts.map(q=>[...q])});pts=[[...pts[1]]]}
+ if(tool==='text'){pendText={pos:p};return}
+ const first=pts.length===0;
+ addPoint(p);
+ if(first&&['line','arrow','circle'].includes(tool))dragStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+ draw()});
+function addPoint(p){pts.push(p);
+ if(tool==='line'&&pts.length===2){addItem({t:'line',p:pts.map(q=>[...q])});pts=$('ch').checked?[[...pts[1]]]:[]}
  if(tool==='arc'&&pts.length===3){addItem({t:'arc',p:pts});pts=[]}
  if(tool==='semi'&&pts.length===3){addItem({t:'arc',p:semi(pts[0],pts[1],pts[2])});pts=[]}
  if((tool==='arrow'||tool==='circle')&&pts.length===2){if(Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])>.2)addItem({t:tool,p:pts.map(q=>[...q])});pts=[]}
- draw()});
-cv.addEventListener('pointermove',e=>{const raw=toW(e);snapInfo=null;mouse=DRAWT.includes(tool)&&!space?snapP(raw,e):raw;
+ draw()}
+cv.addEventListener('pointermove',e=>{penCheck(e);
+ if(e.pointerType==='touch'&&$('fp').checked){if(touches.has(e.pointerId)){touches.set(e.pointerId,[e.clientX,e.clientY]);tgMove(e)}return}
+ const raw=toW(e);snapInfo=null;mouse=DRAWT.includes(tool)&&!space?snapP(raw,e):raw;
  $('st').textContent=`X ${mouse[0].toFixed(1)}  Y ${mouse[1].toFixed(1)} mm — ${HINT[tool]}`;
  stat();
- if(!drag&&!space&&sel.size&&(tool==='select'||tool==='move')){const g=rotG(),cs=crn();let cu='default';if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10/view.z)cu='grab';else cs.forEach((q,i)=>{if(Math.hypot(raw[0]-q[0],raw[1]-q[1])<10/view.z)cu=i%2?'nesw-resize':'nwse-resize'});cv.style.cursor=cu}
- if(drag){if(drag.k==='rot'){const[cx,cy]=drag.c;let da=Math.atan2(raw[1]-cy,raw[0]-cx)-drag.a0;if(e.shiftKey)da=Math.round(da/(Math.PI/12))*(Math.PI/12);
+ if(!drag&&!space&&sel.size&&(tool==='select'||tool==='move')){const g=rotG(),cs=crn();let cu='default';if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10*K/view.z)cu='grab';else cs.forEach((q,i)=>{if(Math.hypot(raw[0]-q[0],raw[1]-q[1])<10*K/view.z)cu=i%2?'nesw-resize':'nwse-resize'});cv.style.cursor=cu}
+ if(drag){if(drag.k==='rot'){const[cx,cy]=drag.c;let da=Math.atan2(raw[1]-cy,raw[0]-cx)-drag.a0;if(e.shiftKey||$('ort').checked)da=Math.round(da/(Math.PI/12))*(Math.PI/12);
   if(!drag.saved&&Math.abs(da)>1e-6){save();drag.saved=true}
   const c=Math.cos(da),s=Math.sin(da);drag.orig.forEach(o=>{o.it.p=o.p.map(q=>{const dx=q[0]-cx,dy=q[1]-cy;return[cx+dx*c-dy*s,cy+dx*s+dy*c]});if(o.it.t==='text')o.it.rot=o.rot+da});
   drag.h=[cx+drag.r*Math.cos(drag.hA+da),cy+drag.r*Math.sin(drag.hA+da)];$('st').textContent='Giro: '+(-da*180/Math.PI).toFixed(1)+'° (Shift = passos de 15°)'}
@@ -193,12 +223,18 @@ cv.addEventListener('pointermove',e=>{const raw=toW(e);snapInfo=null;mouse=DRAWT
    sel.forEach(it=>it.p=it.p.map(a=>[a[0]+dx,a[1]+dy]));drag.last=raw}
   else if(drag.k==='box')drag.b=raw}
  draw()});
-cv.addEventListener('pointerup',()=>{
+function onUp(e){
+ if(touches.delete(e.pointerId)){gesture();draw();return}
+ if(e.pointerType==='touch'&&$('fp').checked)return;
  if(drag&&drag.k==='box'){const x0=Math.min(drag.a[0],drag.b[0]),x1=Math.max(drag.a[0],drag.b[0]),y0=Math.min(drag.a[1],drag.b[1]),y1=Math.max(drag.a[1],drag.b[1]);
   items.forEach(it=>{if(poly(it).some(a=>a[0]>=x0&&a[0]<=x1&&a[1]>=y0&&a[1]<=y1))sel.add(it)})}
  if(drag&&drag.k==='pan')cv.style.cursor=space||tool==='hand'?'grab':DRAWT.includes(tool)?'crosshair':'default';
- drag=null;snapInfo=null;syncProps();draw()});
-cv.addEventListener('dblclick',e=>{if(tool!=='select')return;const h=hit(toW(e));if(h&&h.t==='text'){sel.clear();sel.add(h);openText(h.p[0],h)}});
+ drag=null;snapInfo=null;syncProps();
+ if(dragStart&&dragStart.id===e.pointerId){const ds=dragStart;dragStart=null;if(pts.length===1&&Math.hypot(e.clientX-ds.x,e.clientY-ds.y)>10){addPoint(snapP(toW(e),e));snapInfo=null}}
+ if(pendText){const q=pendText;pendText=null;openText(q.pos,q.it)}
+ draw()}
+cv.addEventListener('pointerup',onUp);
+cv.addEventListener('pointercancel',e=>{touches.delete(e.pointerId);pendText=null;dragStart=null;drag=null;snapInfo=null;draw()});
 cv.addEventListener('contextmenu',e=>{e.preventDefault();finishPoly()});
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,
  nz=Math.min(60,Math.max(.2,view.z*(e.deltaY<0?1.15:1/1.15)));view.x=mx-(mx-view.x)*nz/view.z;view.y=my-(my-view.y)*nz/view.z;view.z=nz;draw()},{passive:false});
@@ -230,14 +266,16 @@ $('un').onclick=doUndo;$('re').onclick=doRedo;$('fit').onclick=fit;$('sn').oncha
 $('sz').onchange=$('or').onchange=fit;
 
 addEventListener('keydown',e=>{const t=e.target;
- if(t===$('ta')){if(e.key==='Escape'){ed=null;t.style.display='none';draw()}else if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();commitText()}return}
+ if(t===$('ta')){if(e.key==='Escape'){ed=null;hideTa();draw()}else if(e.key==='Enter'&&!e.shiftKey&&!coarse){e.preventDefault();commitText()}return}
  if(['INPUT','SELECT','TEXTAREA'].includes(t.tagName))return;
  const k=e.key;
- if(k===' '){e.preventDefault();if(!e.repeat){space=!space;snapInfo=null;cv.style.cursor=space||tool==='hand'?'grab':DRAWT.includes(tool)?'crosshair':'default';stat()}}
+ if(k===' '){e.preventDefault();if(!e.repeat)togglePause()}
  else if(k==='Delete'||k==='Backspace')del();
  else if(k==='Escape'){pts=[];sel.clear();draw()}
  else if(k==='Enter')finishPoly();
- else if(k==='F8'){e.preventDefault();$('ort').checked=!$('ort').checked;msg('Ortogonal '+($('ort').checked?'ligado':'desligado'))}
+ else if(k==='F8'){e.preventDefault();setChk('ort',!$('ort').checked);msg('Ortogonal '+($('ort').checked?'ligado':'desligado'))}
+ else if(k==='F2'){e.preventDefault();setChk('ch',!$('ch').checked)}
+ else if(k==='F3'){e.preventDefault();setChk('os',!$('os').checked)}
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='y'){e.preventDefault();doRedo()}
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='a'){e.preventDefault();items.forEach(i=>sel.add(i));draw()}
@@ -302,6 +340,31 @@ $('pdf').onclick=()=>{if(!window.jspdf)return msg('A biblioteca de PDF não carr
    else doc.lines(q.slice(1).map((a,i)=>[a[0]-q[i][0],a[1]-q[i][1]]),q[0][0],q[0][1],[1,1],'S');
    doc.setLineDashPattern([],0)}});
  saveFile(fname()+'.pdf',doc.output('arraybuffer'),'application/pdf')};
+
+/* ===== Tablet / caneta e controles rápidos ===== */
+function togglePause(){space=!space;snapInfo=null;$('pz').classList.toggle('on',space);cv.style.cursor=space||tool==='hand'?'grab':DRAWT.includes(tool)?'crosshair':'default';stat()}
+$('pz').onclick=togglePause;
+$('fin').onclick=()=>{finishPoly();msg('Finalizado.')};
+$('esc').onclick=()=>{pts=[];sel.clear();commitText();draw();msg('Cancelado.')};
+function zoomBy(f){const r=$('wrap').getBoundingClientRect(),mx=r.width/2,my=r.height/2,nz=Math.min(60,Math.max(.2,view.z*f));view.x=mx-(mx-view.x)*nz/view.z;view.y=my-(my-view.y)*nz/view.z;view.z=nz;draw()}
+$('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
+$('mo').onclick=()=>{$('bar').classList.toggle('hid');$('mo').classList.toggle('on',!$('bar').classList.contains('hid'))};
+function penCheck(e){if(e.pointerType==='pen'&&!penSeen){penSeen=true;setChk('fp',true);msg('Caneta detectada: a caneta desenha e o dedo move a vista (2 dedos = zoom). Para mudar, desmarque "Dedo move/zoom" em ⚙ Mais.')}}
+function gesture(){const v=[...touches.values()];
+ if(!v.length){if(drag&&drag.touch)drag=null;return}
+ if(v.length===1){drag={k:'pan',x:v[0][0],y:v[0][1],touch:true};return}
+ const r=cv.getBoundingClientRect(),[a,b]=v,cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+ drag={k:'pinch',touch:true,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z0:view.z,w:[(cx-r.left-view.x)/view.z,(cy-r.top-view.y)/view.z]}}
+function tgMove(e){if(!drag||!drag.touch)return;
+ if(drag.k==='pan'){view.x+=e.clientX-drag.x;view.y+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;draw()}
+ else if(drag.k==='pinch'){const[a,b]=[...touches.values()],r=cv.getBoundingClientRect(),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,
+  nz=Math.min(60,Math.max(.2,drag.z0*(Math.hypot(a[0]-b[0],a[1]-b[1])||1)/drag.d));view.z=nz;view.x=cx-r.left-drag.w[0]*nz;view.y=cy-r.top-drag.w[1]*nz;draw()}}
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.querySelectorAll('label.tg').forEach(l=>{const i=l.querySelector('input'),f=()=>l.classList.toggle('on',i.checked);i.addEventListener('change',f);f()});
+$('ch').addEventListener('change',()=>{if(!$('ch').checked&&tool==='line'){pts=[];draw()}msg('Encadear linhas: '+($('ch').checked?'LIGADO — a próxima linha continua do último ponto.':'DESLIGADO — cada linha é independente.'))});
+$('os').addEventListener('change',()=>{snapInfo=null;draw();msg('Ímã nos pontos: '+($('os').checked?'LIGADO — encaixa em pontas, meios e perpendiculares.':'DESLIGADO — sem encaixe nos pontos existentes.'))});
+if(coarse)$('bar').classList.add('hid');
+$('mo').classList.toggle('on',!$('bar').classList.contains('hid'));
 
 new ResizeObserver(()=>{resize()}).observe($('wrap'));
 setTool('select');resize();fit();
