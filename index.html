@@ -11,8 +11,6 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px system-ui,sans-serif}
-#bar{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 8px;border-bottom:1px solid var(--bd);align-items:center}
-.g{display:flex;gap:4px;align-items:center;padding-right:8px;border-right:1px solid var(--bd);flex-wrap:wrap}
 button,select,input{font:inherit;color:var(--fg);background:var(--bt);border:1px solid var(--bd);border-radius:5px;padding:4px 8px}
 input[type=checkbox]{padding:0}input[type=color]{padding:0;width:32px;height:26px}
 button{cursor:pointer}button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -25,34 +23,73 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 textarea,input{-webkit-user-select:text;user-select:text}
 button,label,select{touch-action:manipulation}
-#qb{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 8px;border-bottom:1px solid var(--bd);align-items:center}
-#bar.hid{display:none}
 label.tg{border:1px solid var(--bd);border-radius:5px;padding:4px 8px;background:var(--bt);cursor:pointer;position:relative}
 label.tg input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
 label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #pz.on{background:#e8a400;color:#000;border-color:#e8a400}
 #okt{position:absolute;display:none;z-index:6;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
-@media (pointer:coarse){button,select,input:not([type=checkbox]){min-height:42px;font-size:15px}button{padding:6px 14px}label{font-size:14px;min-height:42px}label.tg{padding:6px 12px}input[type=checkbox]{width:22px;height:22px}input[type=color]{width:46px;height:42px}#qb,#bar{gap:8px 10px}}
+@media (pointer:coarse){button,select,input:not([type=checkbox]){min-height:42px;font-size:15px}button{padding:6px 14px}label{font-size:14px;min-height:42px}label.tg{padding:6px 12px}input[type=checkbox]{width:22px;height:22px}input[type=color]{width:46px;height:42px}#qa{gap:8px}.tb{min-height:68px}}
+
+#top{background:var(--bg);border-bottom:1px solid var(--bd);flex:none}
+#qa{display:flex;flex-wrap:wrap;gap:6px;padding:5px 8px;align-items:center}
+.sep{width:1px;align-self:stretch;background:var(--bd);margin:2px 4px}
+#tabs{display:flex;gap:2px;padding:2px 8px 0;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;padding:7px 16px;font-weight:500;white-space:nowrap}
+.tab:hover{background:var(--bt)}
+.tab.on{border-bottom-color:var(--ac);color:var(--ac);background:var(--bt);font-weight:700}
+#rib{background:var(--bt);border-top:1px solid var(--bd);min-height:92px}
+.pane{display:none;flex-wrap:wrap;padding:6px 6px;align-items:stretch;row-gap:6px}
+.pane.on{display:flex}
+.grp{display:flex;flex-direction:column;justify-content:space-between;padding:0 12px;border-right:1px solid var(--bd)}
+.grp:last-child{border-right:0}
+.gb{display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex:1}
+.gl{font-size:11px;opacity:.65;text-align:center;padding-top:4px;letter-spacing:.2px}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;padding:6px 6px;border:1px solid transparent;background:transparent;font-size:11.5px}
+.tb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb:hover{background:var(--bg);border-color:var(--bd)}
+.tb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.flds{display:grid;grid-template-columns:auto auto;gap:5px 14px;align-items:center}
+.flds label{justify-content:space-between}
+.chip{padding:3px 8px;min-width:34px}
+.note{font-size:11.5px;opacity:.7;max-width:230px;line-height:1.3}
+input[type=range]{padding:0;border:0;background:transparent;width:110px}
 </style></head><body>
-<div id="qb">
-<div class="g"><button data-t="select">Selecionar</button><button data-t="line">Linha</button><button data-t="poly">Polilinha</button><button data-t="arc">Arco</button><button data-t="semi">Semi arco</button><button data-t="arrow">Seta</button><button data-t="circle">Círculo</button><button data-t="text">Texto</button><button data-t="hand">Mão</button></div>
-<div class="g"><button id="un">↶ Desfazer</button><button id="re">↷ Refazer</button><button id="de">Excluir</button><button id="fin" title="Finalizar linha/polilinha (Enter)">✔ Finalizar</button><button id="esc" title="Cancelar (Esc)">✖ Cancelar</button><button id="pz" title="Pausar para mover a vista (Espaço)">⏸ Pausar</button><label class="tg" title="Soma itens à seleção (equivale ao Shift)"><input type="checkbox" id="mu"> Multi-seleção</label></div>
-<div class="g"><label class="tg" title="Ligado: a próxima linha continua do último ponto (F2). Desligado: cada linha é independente."><input type="checkbox" id="ch" checked> 🔗 Encadear linhas</label><label class="tg" title="Ligado: encaixa em pontas, pontos médios e perpendiculares (F3). Alt = desliga temporariamente."><input type="checkbox" id="os" checked> 🧲 Ímã nos pontos</label><label class="tg"><input type="checkbox" id="ort"> Ortogonal (F8)</label><label class="tg"><input type="checkbox" id="sn" checked> Grade 5 mm</label></div>
-<div class="g" style="border:0"><button id="zo">－</button><button id="zi">＋</button><button id="fit">Ajustar vista</button><button id="mo">⚙ Mais</button></div>
+<div id="top">
+<div id="qa">
+<button id="un">↶ Desfazer</button><button id="re">↷ Refazer</button><button id="de">🗑 Excluir</button><i class="sep"></i>
+<button id="fin" title="Finalizar linha/polilinha (Enter)">✔ Finalizar</button><button id="esc" title="Cancelar (Esc)">✖ Cancelar</button><button id="pz" title="Pausar para mover a vista (Espaço)">⏸ Pausar</button><i class="sep"></i>
+<label class="tg" title="Ligado: a próxima linha continua do último ponto (F2). Desligado: cada linha é independente."><input type="checkbox" id="ch" checked> 🔗 Encadear linhas</label>
+<label class="tg" title="Liga/desliga o encaixe nos pontos existentes (F3). Alt = desliga temporariamente. Tipos de ímã: aba Precisão."><input type="checkbox" id="os" checked> 🧲 Ímã</label>
+<label class="tg"><input type="checkbox" id="ort"> ⊾ Ortogonal (F8)</label>
+<label class="tg" title="Soma itens à seleção (equivale ao Shift)"><input type="checkbox" id="mu"> ☑ Multi-seleção</label><i class="sep"></i>
+<button id="zo">－</button><button id="zi">＋</button><button id="fit">Ajustar vista</button>
 </div>
-<div id="bar">
-<div class="g"><label>Folha <select id="sz"><option>A4</option><option>A3</option><option>A2</option></select></label>
-<select id="or"><option value="p">Retrato</option><option value="l">Paisagem</option></select></div>
-<div class="g"><label>Cor <input type="color" id="col" value="#000000"></label>
-<label>Espessura <input type="number" id="lw" min="0.05" max="10" step="0.05" value="0.5" style="width:58px"> mm</label>
-<label>Texto <input type="number" id="fs" min="2" max="200" value="12" style="width:54px"> pt</label>
-<label>Semi arco <input type="number" id="sa" min="10" max="180" value="90" style="width:54px">°</label>
-<label>Linha <select id="ds"><option value="0">Contínua</option><option value="1">Tracejada</option><option value="2">Traço-ponto</option></select></label></div>
-<div class="g"><button data-t="move">Mover</button><input type="number" id="ang" value="90" style="width:58px" title="Ângulo (anti-horário)"><button id="rot">Girar ⟲</button>
-<button id="mh">Espelhar ↔</button><button id="mv">Espelhar ↕</button><label><input type="checkbox" id="cp"> manter original</label></div>
-<div class="g"><label title="Com tablet: a caneta desenha e o dedo move a vista (2 dedos = zoom). Ativa sozinho ao detectar a caneta."><input type="checkbox" id="fp"> Dedo move/zoom (caneta desenha)</label></div>
-<div class="g"><label>Base <input type="file" id="bgFile" accept="image/*,.pdf,application/pdf" style="max-width:210px"></label><button id="bgRemove">Remover base</button></div>
-<div class="g" style="border:0"><button id="dir">Pasta de saída…</button><button id="png">Exportar PNG</button><button id="pdf">Exportar PDF</button></div>
+<div id="tabs" role="tablist"><button class="tab on" data-tab="desenhar">Desenhar</button><button class="tab" data-tab="precisao">Precisão</button><button class="tab" data-tab="editar">Editar</button><button class="tab" data-tab="pagina">Página</button><button class="tab" data-tab="arquivo">Arquivo</button></div>
+<div id="rib">
+<div class="pane on" id="p-desenhar"><div class="grp"><div class="gb"><button class="tb" data-t="select"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L10 18z"/></svg><span>Selecionar</span></button><button class="tb" data-t="line"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Linha</span></button><button class="tb" data-t="poly"><svg viewBox="0 0 24 24"><path d="M3 19L8 7l5 8 4-10 4 7"/></svg><span>Polilinha</span></button><button class="tb" data-t="arc"><svg viewBox="0 0 24 24"><path d="M4 19Q12 1 20 19"/></svg><span>Arco</span></button><button class="tb" data-t="semi"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M4 17h16" stroke-dasharray="2 3"/></svg><span>Semi arco</span></button><button class="tb" data-t="arrow"><svg viewBox="0 0 24 24"><path d="M4 20L19 5M10 5h9v9"/></svg><span>Seta</span></button><button class="tb" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Círculo</span></button><button class="tb" data-t="text"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg><span>Texto</span></button><button class="tb" data-t="hand"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7-3 0-4-2-5.5-4.5L4.5 13a1.5 1.5 0 0 1 2.5-1.5z"/></svg><span>Mão</span></button><button class="tb" data-t="erase"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 7 7-5 5H8z"/><path d="M9 11l7 7"/><path d="M13 20h8"/></svg><span>Borracha</span></button></div><div class="gl">Ferramentas</div></div><div class="grp"><div class="gb"><div class="flds"><label>Cor <input type="color" id="col" value="#000000"></label>
+<label>Espessura <span><input type="number" id="lw" min="0.05" max="10" step="0.05" value="0.5" style="width:58px"> mm</span></label>
+<label>Linha <select id="ds"><option value="0">Contínua</option><option value="1">Tracejada</option><option value="2">Traço-ponto</option></select></label>
+<label>Texto <span><input type="number" id="fs" min="2" max="200" value="12" style="width:54px"> pt</span></label>
+<label>Semi arco <span><input type="number" id="sa" min="10" max="180" value="90" style="width:54px">°</span></label></div></div><div class="gl">Estilo</div></div><div class="grp"><div class="gb"><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;gap:6px;align-items:center"><label>Tamanho <input type="number" id="es" min="0.5" max="50" step="0.5" value="4" style="width:58px"> mm</label><input type="range" id="er" min="0.5" max="40" step="0.5" value="4"></div>
+<div style="display:flex;gap:4px;align-items:center"><button class="chip" data-es="1">1</button><button class="chip" data-es="2">2</button><button class="chip" data-es="5">5</button><button class="chip" data-es="10">10</button><button class="chip" data-es="20">20</button>
+<select id="em" title="Parte da linha: corta só o trecho tocado. Objeto inteiro: apaga o item todo."><option value="part">Parte da linha</option><option value="all">Objeto inteiro</option></select></div></div></div><div class="gl">Borracha</div></div></div>
+<div class="pane" id="p-precisao">
+<div class="grp"><div class="gb"><label class="tg" title="Encaixa nas pontas das linhas"><input type="checkbox" id="sne" checked> ■ Pontas</label><label class="tg" title="Encaixa no meio da linha (marca em triângulo)"><input type="checkbox" id="snm" checked> ▲ Meio da linha</label><label class="tg" title="Encaixa na perpendicular"><input type="checkbox" id="snp" checked> ⊾ Perpendicular</label><div class="note">Escolha quais encaixes ficam ativos. O botão 🧲 Ímã (barra de cima) liga/desliga todos de uma vez.</div></div><div class="gl">Tipos de ímã</div></div>
+<div class="grp"><div class="gb"><label class="tg"><input type="checkbox" id="sn" checked> Grade 5 mm</label><div class="note">Ortogonal e Encadear ficam na barra de cima.</div></div><div class="gl">Grade</div></div>
+</div>
+<div class="pane" id="p-editar">
+<div class="grp"><div class="gb"><button class="tb" id="sall"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M8 12l3 3 5-6"/></svg><span>Selecionar tudo</span></button></div><div class="gl">Seleção</div></div>
+<div class="grp"><div class="gb"><button class="tb" data-t="move"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>Mover</span></button><div style="display:flex;flex-direction:column;gap:4px;align-items:center"><input type="number" id="ang" value="90" style="width:62px" title="Ângulo (anti-horário)"><span style="font-size:11px;opacity:.65">graus</span></div><button class="tb" id="rot"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span>Girar</span></button><button class="tb" id="mh"><svg viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L3 12l6 5zM15 7l6 5-6 5z"/></svg><span>Espelhar ↔</span></button><button class="tb" id="mv"><svg viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="2 3"/><path d="M7 9l5-6 5 6zM7 15l5 6 5-6z"/></svg><span>Espelhar ↕</span></button><label><input type="checkbox" id="cp"> manter original</label></div><div class="gl">Transformar</div></div>
+</div>
+<div class="pane" id="p-pagina">
+<div class="grp"><div class="gb"><label>Folha <select id="sz"><option>A4</option><option>A3</option><option>A2</option></select></label><select id="or"><option value="p">Retrato</option><option value="l">Paisagem</option></select></div><div class="gl">Folha</div></div>
+<div class="grp"><div class="gb"><label>Imagem/PDF <input type="file" id="bgFile" accept="image/*,.pdf,application/pdf" style="max-width:210px"></label><button id="bgRemove">Remover base</button></div><div class="gl">Base para decalque</div></div>
+<div class="grp"><div class="gb"><label title="Com tablet: a caneta desenha e o dedo move a vista (2 dedos = zoom). Ativa sozinho ao detectar a caneta."><input type="checkbox" id="fp"> Dedo move/zoom (caneta desenha)</label></div><div class="gl">Tablet</div></div>
+</div>
+<div class="pane" id="p-arquivo">
+<div class="grp"><div class="gb"><button class="tb" id="dir"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Pasta de saída</span></button><button class="tb" id="png"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg><span>Exportar PNG</span></button><button class="tb" id="pdf"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span>Exportar PDF</span></button></div><div class="gl">Exportar</div></div>
+</div>
+</div>
 </div>
 <div id="lp" style="display:none;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:5px 8px;border-bottom:1px solid var(--bd)"><b>Linha</b>
 <label>X1 <input type="number" id="lx" step="0.1" style="width:72px"></label><label>Y1 <input type="number" id="ly" step="0.1" style="width:72px"></label>
@@ -62,8 +99,8 @@ label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 <script>
 const $=id=>document.getElementById(id),MM=0.3528;
 const SZ={A4:[210,297],A3:[297,420],A2:[420,594]};
-const HINT={arrow:'Clique na origem e depois na ponta da seta. Depois arraste os cantos da caixa para redimensionar e o círculo acima para girar 360°.',circle:'Clique no centro e depois em um ponto da borda. Depois arraste os cantos da caixa para redimensionar.',select:'Toque ou arraste para selecionar (Shift ou Multi-seleção soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift ou Ortogonal = passos de 15°). Duplo toque edita texto.',line:'Toque/clique no início e no fim — ou arraste com a caneta. 🔗 Encadear ligado: a próxima linha continua do último ponto (✔ Finalizar/Enter encerra); desligado: cada linha é independente (bom p/ portas). 🧲 Ímã desligado = sem encaixe nos pontos (Alt também). Ortogonal = ângulo reto.',poly:'Toque/clique nos pontos. Duplo toque, ✔ Finalizar, Enter ou botão direito termina. ✖ Cancelar/Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse ou pinça com 2 dedos = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
-let backgroundImage=null,backgroundName="",items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null,pendText=null,dragStart=null,lastTap={it:null,t:0},penSeen=false;
+const HINT={erase:'Arraste sobre a linha para apagar só o trecho tocado (sobras de traço). Tamanho e modo no grupo Borracha. Arco e círculo viram polilinha ao serem cortados; texto e seta só saem no modo "Objeto inteiro".',arrow:'Clique na origem e depois na ponta da seta. Depois arraste os cantos da caixa para redimensionar e o círculo acima para girar 360°.',circle:'Clique no centro e depois em um ponto da borda. Depois arraste os cantos da caixa para redimensionar.',select:'Toque ou arraste para selecionar (Shift ou Multi-seleção soma). Arraste o item para movê-lo e o círculo acima da seleção para girá-lo (Shift ou Ortogonal = passos de 15°). Duplo toque edita texto.',line:'Toque/clique no início e no fim — ou arraste com a caneta. 🔗 Encadear ligado: a próxima linha continua do último ponto (✔ Finalizar/Enter encerra); desligado: cada linha é independente (bom p/ portas). 🧲 Ímã desligado = sem encaixe nos pontos (Alt também). Ortogonal = ângulo reto.',poly:'Toque/clique nos pontos. Duplo toque, ✔ Finalizar, Enter ou botão direito termina. ✖ Cancelar/Esc cancela.',arc:'3 cliques: início, ponto intermediário e fim.',semi:'Clique nas duas pontas e depois no lado para onde o arco abre. O ângulo (padrão 90°) fica na barra.',text:'Clique onde o texto deve ficar, digite e pressione Enter (Shift+Enter = nova linha).',hand:'Arraste para mover a vista. Roda do mouse ou pinça com 2 dedos = zoom.',move:'Arraste para mover os itens selecionados (ou use as setas).'};
+let backgroundImage=null,backgroundName="",items=[],sel=new Set(),tool='select',pts=[],mouse=[0,0],undo=[],redo=[],drag=null,space=false,lastDown=[0,0,0],ed=null,pendText=null,dragStart=null,lastTap={it:null,t:0},penSeen=false,ering=false;
 const view={z:2,x:0,y:0},cv=$('cv'),ctx=cv.getContext('2d'),mc=document.createElement('canvas').getContext('2d');
 const dims=()=>{const[a,b]=SZ[$('sz').value];return $('or').value==='l'?[b,a]:[a,b]};
 const msg=t=>$('st').textContent=t;
@@ -71,6 +108,7 @@ const save=()=>{undo.push(JSON.stringify(items));redo=[]};
 const DRAWT=['line','poly','arc','semi','arrow','circle','text'];
 const coarse=matchMedia('(pointer:coarse)').matches,K=coarse?1.6:1,SH=e=>e.shiftKey||$('mu').checked,touches=new Map();
 const hideTa=()=>{$('ta').style.display='none';$('okt').style.display='none'};
+const eraseR=()=>Math.max(.25,+$('es').value||4)/2;
 function setChk(id,v){const el=$(id);el.checked=v;el.dispatchEvent(new Event('change',{bubbles:true}))}
 
 function resize(){const r=$('wrap').getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
@@ -116,9 +154,9 @@ function updLine(){const lp=$('lp'),it=sel.size===1?[...sel][0]:null,ok=it&&it.t
  if(!(L>0))return;save();it.p=[[x,y],[x+L*Math.cos(A),y-L*Math.sin(A)]];draw()});
 function snapP(p,e,ex,ref){snapInfo=null;let best=null,bd=9*K/view.z,kind='';const r=ref||(pts.length?pts[pts.length-1]:null),os=$('os').checked&&!(e&&e.altKey);
  for(const it of (os?items:[])){if(it===ex)continue;
-  for(const q of it.p){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=q;kind='end'}}
-  if(it.t==='line'||it.t==='poly'){const q=it.p;for(let i=0;i<q.length-1;i++){const m=[(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2],d=Math.hypot(m[0]-p[0],m[1]-p[1]);if(d<bd){bd=d;best=m;kind='mid'}}}}
- if(os&&!best&&r)for(const it of items){if(it===ex||(it.t!=='line'&&it.t!=='poly'))continue;const q=it.p;
+  for(const q of ($('sne').checked?it.p:[])){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=q;kind='end'}}
+  if($('snm').checked&&(it.t==='line'||it.t==='poly')){const q=it.p;for(let i=0;i<q.length-1;i++){const m=[(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2],d=Math.hypot(m[0]-p[0],m[1]-p[1]);if(d<bd){bd=d;best=m;kind='mid'}}}}
+ if(os&&$('snp').checked&&!best&&r)for(const it of items){if(it===ex||(it.t!=='line'&&it.t!=='poly'))continue;const q=it.p;
   for(let i=0;i<q.length-1;i++){const dx=q[i+1][0]-q[i][0],dy=q[i+1][1]-q[i][1],l=dx*dx+dy*dy;if(!l)continue;const t=((r[0]-q[i][0])*dx+(r[1]-q[i][1])*dy)/l;if(t<0||t>1)continue;
    const f=[q[i][0]+t*dx,q[i][1]+t*dy];if(Math.hypot(f[0]-r[0],f[1]-r[1])<1e-6)continue;const d=Math.hypot(f[0]-p[0],f[1]-p[1]);if(d<bd){bd=d;best=f;kind='perp'}}}
  if(best){snapInfo={p:best,k:kind};return[...best]}
@@ -152,6 +190,7 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
   const q=(tool==='arc'&&pts.length===2)?arcPts([pts[0],pts[1],mouse]):(tool==='semi'&&pts.length===2)?arcPts(semi(pts[0],pts[1],mouse)):tool==='circle'?circPts({p:[pts[0],mouse]}):[...pts,mouse];path(c,q);c.stroke();c.restore()}
  if(snapInfo&&(DRAWT.includes(tool)||drag&&drag.k==='vtx')){const[x,y]=snapInfo.p,s=7/view.z;c.save();c.strokeStyle='#e8a400';c.lineWidth=2/view.z;c.setLineDash([]);c.beginPath();
   if(snapInfo.k==='end')c.rect(x-s,y-s,2*s,2*s);else if(snapInfo.k==='mid'){c.moveTo(x,y-s);c.lineTo(x+s,y+s);c.lineTo(x-s,y+s);c.closePath()}else{c.moveTo(x-s,y-s);c.lineTo(x-s,y+s);c.lineTo(x+s,y+s)}c.stroke();c.restore()}
+ if(tool==='erase'&&ering&&!space){c.save();c.strokeStyle='#e5484d';c.fillStyle='rgba(229,72,77,.14)';c.lineWidth=1.2/view.z;c.setLineDash([]);c.beginPath();c.arc(mouse[0],mouse[1],eraseR(),0,7);c.fill();c.stroke();c.restore()}
  if(drag&&drag.k==='box'){c.save();c.strokeStyle=ac;c.lineWidth=1/view.z;c.setLineDash([4/view.z,3/view.z]);c.strokeRect(drag.a[0],drag.a[1],drag.b[0]-drag.a[0],drag.b[1]-drag.a[1]);c.restore()}
  c.restore()}
  if(sel.size&&(tool==='select'||tool==='move')&&!(drag&&!['rot','vtx','scl'].includes(drag.k))){const g=rotG(),rt=drag&&drag.k==='rot';c.save();c.strokeStyle=ac;c.fillStyle='#fff';c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);const P=10/view.z;c.strokeRect(g.b[0]-P,g.b[1]-P,g.b[2]-g.b[0]+2*P,g.b[3]-g.b[1]+2*P);
@@ -179,6 +218,7 @@ cv.addEventListener('pointerdown',e=>{
  if(touches.size){touches.clear();if(drag&&drag.touch)drag=null}
  if(e.button===1||space||tool==='hand'){drag={k:'pan',x:e.clientX,y:e.clientY};cv.style.cursor='grabbing';return}
  if(e.button===2)return;
+ if(tool==='erase'){drag={k:'erase',last:raw,saved:false};ering=true;mouse=raw;eraseAt(drag,raw);draw();return}
  const dr=DRAWT.includes(tool),p=dr?snapP(raw,e):raw,now=Date.now();
  if(tool==='select'||tool==='move'){
   if(sel.size){const g=rotG();if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10*K/view.z){drag={k:'rot',c:g.c,r:Math.hypot(g.h[0]-g.c[0],g.h[1]-g.c[1]),a0:Math.atan2(raw[1]-g.c[1],raw[0]-g.c[0]),hA:Math.atan2(g.h[1]-g.c[1],g.h[0]-g.c[0]),h:g.h,saved:false,orig:[...sel].map(it=>({it,p:it.p.map(q=>[...q]),rot:it.rot}))};draw();return}}
@@ -206,7 +246,7 @@ function addPoint(p){pts.push(p);
  draw()}
 cv.addEventListener('pointermove',e=>{penCheck(e);
  if(e.pointerType==='touch'&&$('fp').checked){if(touches.has(e.pointerId)){touches.set(e.pointerId,[e.clientX,e.clientY]);tgMove(e)}return}
- const raw=toW(e);snapInfo=null;mouse=DRAWT.includes(tool)&&!space?snapP(raw,e):raw;
+ const raw=toW(e);snapInfo=null;mouse=DRAWT.includes(tool)&&!space?snapP(raw,e):raw;ering=tool==='erase';
  $('st').textContent=`X ${mouse[0].toFixed(1)}  Y ${mouse[1].toFixed(1)} mm — ${HINT[tool]}`;
  stat();
  if(!drag&&!space&&sel.size&&(tool==='select'||tool==='move')){const g=rotG(),cs=crn();let cu='default';if(Math.hypot(raw[0]-g.h[0],raw[1]-g.h[1])<10*K/view.z)cu='grab';else cs.forEach((q,i)=>{if(Math.hypot(raw[0]-q[0],raw[1]-q[1])<10*K/view.z)cu=i%2?'nesw-resize':'nwse-resize'});cv.style.cursor=cu}
@@ -221,6 +261,7 @@ cv.addEventListener('pointermove',e=>{penCheck(e);
   else if(drag.k==='move'){const dx=raw[0]-drag.last[0],dy=raw[1]-drag.last[1];
    if(!drag.saved&&(dx||dy)){save();drag.saved=true}
    sel.forEach(it=>it.p=it.p.map(a=>[a[0]+dx,a[1]+dy]));drag.last=raw}
+  else if(drag.k==='erase'){eraseStroke(drag,raw)}
   else if(drag.k==='box')drag.b=raw}
  draw()});
 function onUp(e){
@@ -232,7 +273,9 @@ function onUp(e){
  drag=null;snapInfo=null;syncProps();
  if(dragStart&&dragStart.id===e.pointerId){const ds=dragStart;dragStart=null;if(pts.length===1&&Math.hypot(e.clientX-ds.x,e.clientY-ds.y)>10){addPoint(snapP(toW(e),e));snapInfo=null}}
  if(pendText){const q=pendText;pendText=null;openText(q.pos,q.it)}
+ if(e.pointerType==='touch')ering=false;
  draw()}
+cv.addEventListener('pointerleave',()=>{ering=false;draw()});
 cv.addEventListener('pointerup',onUp);
 cv.addEventListener('pointercancel',e=>{touches.delete(e.pointerId);pendText=null;dragStart=null;drag=null;snapInfo=null;draw()});
 cv.addEventListener('contextmenu',e=>{e.preventDefault();finishPoly()});
@@ -278,6 +321,7 @@ addEventListener('keydown',e=>{const t=e.target;
  else if(k==='F3'){e.preventDefault();setChk('os',!$('os').checked)}
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='y'){e.preventDefault();doRedo()}
+ else if(!e.ctrlKey&&!e.metaKey&&k.toLowerCase()==='e')setTool('erase')
  else if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='a'){e.preventDefault();items.forEach(i=>sel.add(i));draw()}
  else if(k.startsWith('Arrow')&&sel.size){e.preventDefault();const s=e.shiftKey?10:1,dx=k==='ArrowLeft'?-s:k==='ArrowRight'?s:0,dy=k==='ArrowUp'?-s:k==='ArrowDown'?s:0;
   save();sel.forEach(it=>it.p=it.p.map(a=>[a[0]+dx,a[1]+dy]));draw()}});
@@ -341,6 +385,36 @@ $('pdf').onclick=()=>{if(!window.jspdf)return msg('A biblioteca de PDF não carr
    doc.setLineDashPattern([],0)}});
  saveFile(fname()+'.pdf',doc.output('arraybuffer'),'application/pdf')};
 
+/* ===== Borracha ===== */
+function eraseOn(q,c,r){const pieces=[];let cur=[],hit=false;
+ for(let i=0;i<q.length-1;i++){const a=q[i],b=q[i+1],dx=b[0]-a[0],dy=b[1]-a[1],A=dx*dx+dy*dy;let t0=1,t1=0;
+  if(A>1e-12){const fx=a[0]-c[0],fy=a[1]-c[1],B=2*(fx*dx+fy*dy),C=fx*fx+fy*fy-r*r,D=B*B-4*A*C;if(D>0){const sq=Math.sqrt(D);t0=(-B-sq)/(2*A);t1=(-B+sq)/(2*A)}}
+  t0=Math.max(0,t0);t1=Math.min(1,t1);const P=t=>[a[0]+dx*t,a[1]+dy*t];
+  if(t0>=t1){if(!cur.length)cur.push(a);cur.push(b)}
+  else{hit=true;if(t0>1e-9){if(!cur.length)cur.push(a);cur.push(P(t0))}
+   if(cur.length>=2)pieces.push(cur);cur=[];if(t1<1-1e-9)cur=[P(t1),b]}}
+ if(cur.length>=2)pieces.push(cur);return hit?pieces:null}
+const pathLen=q=>{let l=0;for(let i=0;i<q.length-1;i++)l+=Math.hypot(q[i+1][0]-q[i][0],q[i+1][1]-q[i][1]);return l};
+function touchItem(it,c,R){if(it.t==='text'){const[w,h]=tsz(it),dx=c[0]-it.p[0][0],dy=c[1]-it.p[0][1],co=Math.cos(it.rot),si=Math.sin(it.rot),lx=dx*co+dy*si,ly=-dx*si+dy*co;return lx>=-R&&lx<=w+R&&ly>=-R&&ly<=h+R}
+ const q=poly(it);for(let j=0;j<q.length-1;j++)if(dseg(c,q[j],q[j+1])<R+(it.w||.3)/2)return true;return false}
+function eraseAt(d,c){const R=eraseR(),whole=$('em').value==='all',out=[];let changed=false;
+ for(const it of items){
+  if(whole){if(touchItem(it,c,R))changed=true;else out.push(it);continue}
+  if(!['line','poly','arc','circle'].includes(it.t)){out.push(it);continue}
+  const q=it.t==='arc'?arcPts(it.p):it.t==='circle'?circPts(it):it.p,pcs=eraseOn(q,c,R);
+  if(!pcs){out.push(it);continue}
+  changed=true;
+  pcs.forEach(pc=>{if(pathLen(pc)>=.05)out.push({t:pc.length===2?'line':'poly',p:pc,color:it.color,w:it.w,dash:it.dash})})}
+ if(changed){if(!d.saved){save();d.saved=true}items=out;sel.clear()}}
+function eraseStroke(d,to){const a=d.last,R=eraseR(),L=Math.hypot(to[0]-a[0],to[1]-a[1]),n=Math.max(1,Math.ceil(L/Math.max(R*.5,.2)));
+ for(let i=1;i<=n;i++){const t=i/n;eraseAt(d,[a[0]+(to[0]-a[0])*t,a[1]+(to[1]-a[1])*t])}d.last=to}
+function setEs(v){v=Math.min(50,Math.max(.5,+v||4));$('es').value=v;$('er').value=Math.min(40,v);draw()}
+$('er').oninput=()=>setEs($('er').value);$('es').onchange=()=>setEs($('es').value);
+document.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{setEs(b.dataset.es);setTool('erase')});
+$('sall').onclick=()=>{items.forEach(i=>sel.add(i));setTool('select')};
+function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('snm').addEventListener('change',()=>{snapInfo=null;msg('Encaixe no meio da linha (▲): '+($('snm').checked?'LIGADO':'DESLIGADO'))});
 /* ===== Tablet / caneta e controles rápidos ===== */
 function togglePause(){space=!space;snapInfo=null;$('pz').classList.toggle('on',space);cv.style.cursor=space||tool==='hand'?'grab':DRAWT.includes(tool)?'crosshair':'default';stat()}
 $('pz').onclick=togglePause;
@@ -348,8 +422,7 @@ $('fin').onclick=()=>{finishPoly();msg('Finalizado.')};
 $('esc').onclick=()=>{pts=[];sel.clear();commitText();draw();msg('Cancelado.')};
 function zoomBy(f){const r=$('wrap').getBoundingClientRect(),mx=r.width/2,my=r.height/2,nz=Math.min(60,Math.max(.2,view.z*f));view.x=mx-(mx-view.x)*nz/view.z;view.y=my-(my-view.y)*nz/view.z;view.z=nz;draw()}
 $('zi').onclick=()=>zoomBy(1.4);$('zo').onclick=()=>zoomBy(1/1.4);
-$('mo').onclick=()=>{$('bar').classList.toggle('hid');$('mo').classList.toggle('on',!$('bar').classList.contains('hid'))};
-function penCheck(e){if(e.pointerType==='pen'&&!penSeen){penSeen=true;setChk('fp',true);msg('Caneta detectada: a caneta desenha e o dedo move a vista (2 dedos = zoom). Para mudar, desmarque "Dedo move/zoom" em ⚙ Mais.')}}
+function penCheck(e){if(e.pointerType==='pen'&&!penSeen){penSeen=true;setChk('fp',true);msg('Caneta detectada: a caneta desenha e o dedo move a vista (2 dedos = zoom). Para mudar, desmarque "Dedo move/zoom" na aba Página.')}}
 function gesture(){const v=[...touches.values()];
  if(!v.length){if(drag&&drag.touch)drag=null;return}
  if(v.length===1){drag={k:'pan',x:v[0][0],y:v[0][1],touch:true};return}
@@ -363,8 +436,6 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 document.querySelectorAll('label.tg').forEach(l=>{const i=l.querySelector('input'),f=()=>l.classList.toggle('on',i.checked);i.addEventListener('change',f);f()});
 $('ch').addEventListener('change',()=>{if(!$('ch').checked&&tool==='line'){pts=[];draw()}msg('Encadear linhas: '+($('ch').checked?'LIGADO — a próxima linha continua do último ponto.':'DESLIGADO — cada linha é independente.'))});
 $('os').addEventListener('change',()=>{snapInfo=null;draw();msg('Ímã nos pontos: '+($('os').checked?'LIGADO — encaixa em pontas, meios e perpendiculares.':'DESLIGADO — sem encaixe nos pontos existentes.'))});
-if(coarse)$('bar').classList.add('hid');
-$('mo').classList.toggle('on',!$('bar').classList.contains('hid'));
 
 new ResizeObserver(()=>{resize()}).observe($('wrap'));
 setTool('select');resize();fit();
