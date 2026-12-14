@@ -80,13 +80,13 @@ input[type=range]{padding:0;border:0;background:transparent;width:110px}
 <div id="tabletActions" aria-label="Controles principais para tablet"><span class="ta-title">Ações do desenho</span><button id="fin" title="Concluir a linha ou polilinha atual">✓ Concluir desenho</button><button id="esc" title="Cancelar a ação atual">✕ Cancelar ação</button><button id="pz" title="Pausar o desenho para mover e ampliar a tela">Ⅱ Pausar / mover tela</button><span class="ta-help">Botões grandes para toque: conclua, cancele ou mova a folha sem precisar de teclado.</span></div>
 <div id="tabs" role="tablist"><button class="tab on" data-tab="desenhar">Desenhar</button><button class="tab" data-tab="editar">Editar</button><button class="tab" data-tab="precisao">Precisão</button><button class="tab" data-tab="pagina">Página</button><button class="tab" data-tab="arquivo">Arquivo</button></div>
 <div id="rib">
-<div class="pane on" id="p-desenhar"><div class="grp"><div class="gb"><button class="tb" data-t="select"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L10 18z"/></svg><span>Selecionar</span></button><button class="tb" data-t="line"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Linha</span></button><button class="tb" data-t="poly"><svg viewBox="0 0 24 24"><path d="M3 19L8 7l5 8 4-10 4 7"/></svg><span>Polilinha</span></button><button class="tb" data-t="arc"><svg viewBox="0 0 24 24"><path d="M4 19Q12 1 20 19"/></svg><span>Arco</span></button><button class="tb" data-t="semi"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M4 17h16" stroke-dasharray="2 3"/></svg><span>Semi arco</span></button><button class="tb" data-t="arrow"><svg viewBox="0 0 24 24"><path d="M4 20L19 5M10 5h9v9"/></svg><span>Seta</span></button><button class="tb" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Círculo</span></button><button class="tb" data-t="text"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg><span>Texto</span></button><button class="tb" data-t="hand"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7-3 0-4-2-5.5-4.5L4.5 13a1.5 1.5 0 0 1 2.5-1.5z"/></svg><span>Mão</span></button><button class="tb" data-t="erase"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 7 7-5 5H8z"/><path d="M9 11l7 7"/><path d="M13 20h8"/></svg><span>Borracha</span></button></div><div class="gl">Ferramentas</div></div><div class="grp"><div class="gb"><div class="flds"><label>Cor <input type="color" id="col" value="#000000"></label>
-<label>Espessura <span><input type="number" id="lw" min="0.05" max="10" step="0.05" value="0.5" style="width:58px"> mm</span></label>
+<div class="pane on" id="p-desenhar"><div class="grp"><div class="gb"><button class="tb" data-t="select"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L10 18z"/></svg><span>Selecionar</span></button><button class="tb" data-t="line"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg><span>Linha</span></button><button class="tb" data-t="poly"><svg viewBox="0 0 24 24"><path d="M3 19L8 7l5 8 4-10 4 7"/></svg><span>Polilinha</span></button><button class="tb" data-t="arc"><svg viewBox="0 0 24 24"><path d="M4 19Q12 1 20 19"/></svg><span>Arco</span></button><button class="tb" data-t="semi"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M4 17h16" stroke-dasharray="2 3"/></svg><span>Semi arco</span></button><button class="tb" data-t="arrow"><svg viewBox="0 0 24 24"><path d="M4 20L19 5M10 5h9v9"/></svg><span>Seta</span></button><button class="tb" data-t="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Círculo</span></button><button class="tb" data-t="text"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg><span>Texto</span></button><button class="tb" data-t="hand"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7-3 0-4-2-5.5-4.5L4.5 13a1.5 1.5 0 0 1 2.5-1.5z"/></svg><span>Mão</span></button><button class="tb" data-t="erase"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 7 7-5 5H8z"/><path d="M9 11l7 7"/><path d="M13 20h8"/></svg><span>Borracha</span></button></div><div class="gl">Ferramentas</div></div><div class="grp eraser-settings"><div class="gb"><div style="display:flex;flex-direction:column;gap:5px"><b style="font-size:12px;color:#b42318">⚙ CONFIGURAÇÕES DA BORRACHA</b><div style="display:flex;gap:6px;align-items:center"><label>Tamanho <input type="number" id="es" min="0.05" max="5" step="0.05" value="0.4" style="width:58px"> cm</label><input type="range" id="er" min="0.05" max="4" step="0.05" value="0.4"></div>
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><button class="chip" data-es="0.1">0,1</button><button class="chip" data-es="0.2">0,2</button><button class="chip" data-es="0.5">0,5</button><button class="chip" data-es="1">1</button><button class="chip" data-es="2">2</button>
+<select id="em" title="Parte da linha: corta só o trecho tocado. Aparar até a junção: toque num trecho e ele some até o cruzamento/ponta mais próximo (como o TRIM do CAD). Objeto inteiro: apaga o item todo."><option value="part">Parte da linha</option><option value="trim">Aparar até a junção</option><option value="all">Objeto inteiro</option></select><label class="tg" title="No modo Parte da linha: se houver um cruzamento logo atrás do corte, a ponta recua exatamente até ele (sem deixar sobra)."><input type="checkbox" id="ei" checked> ✕ Cortar no cruzamento</label></div></div></div><div class="grp"><div class="gb"><div class="flds"><label>Cor <input type="color" id="col" value="#000000"></label>
+<label>Espessura <span><input type="number" id="lw" min="0.005" max="1" step="0.005" value="0.05" style="width:58px"> cm</span></label>
 <label>Linha <select id="ds"><option value="0">Contínua</option><option value="1">Tracejada</option><option value="2">Traço-ponto</option></select></label>
 <label>Texto <span><input type="number" id="fs" min="2" max="200" value="12" style="width:54px"> pt</span></label>
-<label>Semi arco <span><input type="number" id="sa" min="10" max="180" value="90" style="width:54px">°</span></label></div></div><div class="gl">Estilo</div></div><div class="grp eraser-settings"><div class="gb"><div style="display:flex;flex-direction:column;gap:5px"><b style="font-size:12px;color:#b42318">⚙ CONFIGURAÇÕES DA BORRACHA</b><div style="display:flex;gap:6px;align-items:center"><label>Tamanho <input type="number" id="es" min="0.5" max="50" step="0.5" value="4" style="width:58px"> mm</label><input type="range" id="er" min="0.5" max="40" step="0.5" value="4"></div>
-<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><button class="chip" data-es="1">1</button><button class="chip" data-es="2">2</button><button class="chip" data-es="5">5</button><button class="chip" data-es="10">10</button><button class="chip" data-es="20">20</button>
-<select id="em" title="Parte da linha: corta só o trecho tocado. Aparar até a junção: toque num trecho e ele some até o cruzamento/ponta mais próximo (como o TRIM do CAD). Objeto inteiro: apaga o item todo."><option value="part">Parte da linha</option><option value="trim">Aparar até a junção</option><option value="all">Objeto inteiro</option></select><label class="tg" title="No modo Parte da linha: se houver um cruzamento logo atrás do corte, a ponta recua exatamente até ele (sem deixar sobra)."><input type="checkbox" id="ei" checked> ✕ Cortar no cruzamento</label></div></div></div><div class="gl">Borracha</div></div></div>
+<label>Semi arco <span><input type="number" id="sa" min="10" max="180" value="90" style="width:54px">°</span></label></div></div><div class="gl">Estilo</div></div><div class="gl">Borracha</div></div></div>
 <div class="pane" id="p-precisao">
 <div class="grp"><div class="gb"><label>Ângulos automáticos <select id="angleSnap"><option value="off">Desligado</option><option value="30">30° / 60° / 90°…</option><option value="15">15° / 30° / 45°…</option><option value="45">45° / 90° / 135°…</option></select></label><div class="note">Ajusta a direção das linhas ao ângulo mais próximo.</div><label class="tg" title="Encaixa nas pontas das linhas"><input type="checkbox" id="sne" checked> ■ Pontas</label><label class="tg" title="Encaixa no meio da linha (marca em triângulo)"><input type="checkbox" id="snm" checked> ▲ Meio da linha</label><label class="tg" title="Encaixa na perpendicular"><input type="checkbox" id="snp" checked> ⊾ Perpendicular</label><label class="tg" title="Encaixa nos cruzamentos entre duas linhas e nos encontros em T"><input type="checkbox" id="sni" checked> ✕ Interseção</label><div class="note">Escolha quais encaixes ficam ativos. O botão 🧲 Ímã (barra de cima) liga/desliga todos de uma vez.</div></div><div class="gl">Tipos de ímã</div></div>
 <div class="grp"><div class="gb"><label class="tg"><input type="checkbox" id="sn" checked> Grade 5 mm</label><div class="note">Ortogonal e Encadear ficam na barra de cima.</div></div><div class="gl">Grade</div></div>
@@ -107,8 +107,8 @@ input[type=range]{padding:0;border:0;background:transparent;width:110px}
 </div>
 </div>
 <div id="lp" style="display:none;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:5px 8px;border-bottom:1px solid var(--bd)"><b>Linha</b>
-<label>X1 <input type="number" id="lx" step="0.1" style="width:72px"></label><label>Y1 <input type="number" id="ly" step="0.1" style="width:72px"></label>
-<label>Comprimento <input type="number" id="ll" min="0.1" step="0.1" style="width:80px"> mm</label><label>Ângulo <input type="number" id="la" step="0.5" style="width:70px">°</label></div>
+<label>X1 <input type="number" id="lx" step="0.01" style="width:72px"></label><label>Y1 <input type="number" id="ly" step="0.01" style="width:72px"></label>
+<label>Comprimento <input type="number" id="ll" min="0.01" step="0.01" style="width:80px"> cm</label><label>Ângulo <input type="number" id="la" step="0.5" style="width:70px">°</label></div>
 <div id="wrap"><canvas id="cv"></canvas><textarea id="ta"></textarea><button id="okt">✔ OK</button></div>
 <div id="st"></div>
 <script>
@@ -123,7 +123,7 @@ const save=()=>{undo.push(JSON.stringify(items));redo=[];schedSave()};
 const DRAWT=['line','poly','arc','semi','arrow','circle','text'];
 const coarse=matchMedia('(pointer:coarse)').matches,K=coarse?1.6:1,SH=e=>e.shiftKey||$('mu').checked,touches=new Map();
 const hideTa=()=>{$('ta').style.display='none';$('okt').style.display='none'};
-const eraseR=()=>Math.max(.25,+$('es').value||4)/2;
+const eraseR=()=>Math.max(.5,(+$('es').value||.4)*10)/2;
 function setChk(id,v){const el=$(id);el.checked=v;el.dispatchEvent(new Event('change',{bubbles:true}))}
 
 function resize(){const r=$('wrap').getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
@@ -164,8 +164,8 @@ function stat(){let s=`X ${mouse[0].toFixed(1)}  Y ${mouse[1].toFixed(1)} mm`;
  $('st').textContent=s+' — '+(space?'PAUSADO (Espaço continua)':HINT[tool])}
 function updLine(){const lp=$('lp'),it=sel.size===1?[...sel][0]:null,draft=tool==='line'&&pts.length===1,ok=draft||(it&&it.t==='line');lp.style.display=ok?'flex':'none';lp.classList.toggle('draft-line',!!draft);
  if(!ok||lp.contains(document.activeElement))return;
- const a=draft?pts[0]:it.p[0],b=draft?mouse:it.p[1],dx=b[0]-a[0],dy=b[1]-a[1];$('lx').value=+a[0].toFixed(2);$('ly').value=+a[1].toFixed(2);$('ll').value=+Math.hypot(dx,dy).toFixed(2);$('la').value=+(Math.atan2(-dy,dx)*180/Math.PI).toFixed(2)}
-['lx','ly','ll','la'].forEach(id=>$(id).onchange=()=>{const L=+$('ll').value,A=+$('la').value*Math.PI/180,x=+$('lx').value,y=+$('ly').value;if(!(L>0)||!isFinite(A)||!isFinite(x)||!isFinite(y))return;
+ const a=draft?pts[0]:it.p[0],b=draft?mouse:it.p[1],dx=b[0]-a[0],dy=b[1]-a[1];$('lx').value=+(a[0]/10).toFixed(2);$('ly').value=+(a[1]/10).toFixed(2);$('ll').value=+(Math.hypot(dx,dy)/10).toFixed(2);$('la').value=+(Math.atan2(-dy,dx)*180/Math.PI).toFixed(2)}
+['lx','ly','ll','la'].forEach(id=>$(id).onchange=()=>{const L=+$('ll').value*10,A=+$('la').value*Math.PI/180,x=+$('lx').value*10,y=+$('ly').value*10;if(!(L>0)||!isFinite(A)||!isFinite(x)||!isFinite(y))return;
  if(tool==='line'&&pts.length===1){mouse=[x+L*Math.cos(A),y-L*Math.sin(A)];lineDraftEdited=true;draw();return}
  const it=[...sel][0];if(!it||it.t!=='line')return;save();it.p=[[x,y],[x+L*Math.cos(A),y-L*Math.sin(A)]];draw()});
 function snapP(p,e,ex,ref){snapInfo=null;let best=null,bd=9*K/view.z,kind='';const r=ref||(pts.length?pts[pts.length-1]:null),os=$('os').checked&&!(e&&e.altKey);
@@ -205,7 +205,7 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
   if(it.t==='text'){c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);path(c,tpoly(it));c.stroke()}
   else{c.lineWidth=(it.w||.3)+3/view.z;path(c,poly(it));c.stroke();c.globalAlpha=1;c.fillStyle=ac;const s=8*K/view.z;if(it.t!=='circle')it.p.forEach(q=>c.fillRect(q[0]-s/2,q[1]-s/2,s,s))}
   c.restore()});
- if(pts.length){const col=$('col').value;c.save();c.strokeStyle=col;c.lineWidth=Math.max(+$('lw').value,1/view.z);c.setLineDash([4/view.z,3/view.z]);
+ if(pts.length){const col=$('col').value;c.save();c.strokeStyle=col;c.lineWidth=Math.max(+$('lw').value*10,1/view.z);c.setLineDash([4/view.z,3/view.z]);
   const q=(tool==='arc'&&pts.length===2)?arcPts([pts[0],pts[1],mouse]):(tool==='semi'&&pts.length===2)?arcPts(semi(pts[0],pts[1],mouse)):tool==='circle'?circPts({p:[pts[0],mouse]}):[...pts,mouse];path(c,q);c.stroke();c.restore()}
  if(snapInfo&&(DRAWT.includes(tool)||drag&&drag.k==='vtx')){const[x,y]=snapInfo.p,s=7/view.z;c.save();c.strokeStyle='#e8a400';c.lineWidth=2/view.z;c.setLineDash([]);c.beginPath();
   if(snapInfo.k==='end')c.rect(x-s,y-s,2*s,2*s);else if(snapInfo.k==='mid'){c.moveTo(x,y-s);c.lineTo(x+s,y+s);c.lineTo(x-s,y+s);c.closePath()}else if(snapInfo.k==='int'){c.moveTo(x-s,y-s);c.lineTo(x+s,y+s);c.moveTo(x+s,y-s);c.lineTo(x-s,y+s)}else{c.moveTo(x-s,y-s);c.lineTo(x-s,y+s);c.lineTo(x+s,y+s)}c.stroke();c.restore()}
@@ -215,12 +215,25 @@ function draw(){updLine();const d=devicePixelRatio||1,c=ctx,[w,h]=dims();
  if(sel.size&&(tool==='select'||tool==='move')&&!(drag&&!['rot','vtx','scl'].includes(drag.k))){const g=rotG(),rt=drag&&drag.k==='rot';c.save();c.strokeStyle=ac;c.fillStyle='#fff';c.lineWidth=1.5/view.z;c.setLineDash([4/view.z,3/view.z]);const P=10/view.z;c.strokeRect(g.b[0]-P,g.b[1]-P,g.b[2]-g.b[0]+2*P,g.b[3]-g.b[1]+2*P);
   c.setLineDash([]);c.beginPath();c.moveTo(g.c[0],rt?g.c[1]:g.b[1]-P);c.lineTo(g.h[0],g.h[1]);c.stroke();c.beginPath();c.arc(g.h[0],g.h[1],7*K/view.z,0,7);c.fill();c.stroke();
   crn().forEach(q=>{c.beginPath();c.rect(q[0]-5*K/view.z,q[1]-5*K/view.z,10*K/view.z,10*K/view.z);c.fill();c.stroke()});c.restore()}
-
+ drawRulers(d,w,h);
+}
+function drawRulers(d,pw,ph){
+ const c=ctx,scale=view.z,ox=view.x,oy=view.y,rw=cv.width/(devicePixelRatio||1),rh=cv.height/(devicePixelRatio||1),band=22,step=10*scale;
+ c.setTransform(devicePixelRatio||1,0,0,devicePixelRatio||1,0,0);c.save();c.font='10px system-ui';c.textBaseline='middle';c.lineWidth=1;
+ c.fillStyle='#edf1f6';c.fillRect(Math.max(0,ox),Math.max(0,oy-band),Math.max(0,Math.min(rw,ox+pw*scale)-Math.max(0,ox)),Math.max(0,Math.min(band,oy)));
+ c.strokeStyle='#788596';c.beginPath();
+ for(let n=0;n<=pw/10;n++){const x=ox+n*step;if(x<0||x>rw)continue;const major=n%10===0;c.moveTo(x,oy-band);c.lineTo(x,oy-band+(major?band:band*.45));if(major&&x+18<rw){c.fillStyle='#344054';c.fillText(String(n),x+2,oy-band/2)}}
+ c.stroke();
+ c.fillStyle='#edf1f6';c.fillRect(Math.max(0,ox-band),Math.max(0,oy),Math.max(0,Math.min(band,ox)),Math.max(0,Math.min(rh,oy+ph*scale)-Math.max(0,oy)));
+ c.beginPath();c.strokeStyle='#788596';
+ for(let n=0;n<=ph/10;n++){const y=oy+n*step;if(y<0||y>rh)continue;const major=n%10===0;c.moveTo(ox-band,y);c.lineTo(ox-band+(major?band:band*.45),y);if(major&&y+12<rh){c.save();c.translate(ox-band/2,y+2);c.rotate(-Math.PI/2);c.fillStyle='#344054';c.fillText(String(n),-3,0);c.restore()}}
+ c.stroke();c.restore();
+}
 function setTool(t){commitText();pts=[];lineDraftEdited=false;space=false;$('pz').classList.remove('on');tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  cv.style.cursor=t==='hand'?'grab':t==='select'||t==='move'?'default':'crosshair';msg(HINT[t]);draw()}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
 
-function addItem(o){save();items.push(Object.assign({color:$('col').value,w:+$('lw').value,dash:+$('ds').value},o))}
+function addItem(o){save();items.push(Object.assign({color:$('col').value,w:+$('lw').value*10,dash:+$('ds').value},o))}
 function finishPoly(){if(tool==='poly'&&pts.length>=2)addItem({t:'poly',p:pts});pts=[];draw()}
 function openText(pos,it){const ta=$('ta'),sz=it?it.size:+$('fs').value;ed={pos,it};
  ta.style.left=view.x+pos[0]*view.z+'px';ta.style.top=view.y+pos[1]*view.z+'px';
@@ -302,9 +315,9 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientR
  nz=Math.min(60,Math.max(.2,view.z*(e.deltaY<0?1.15:1/1.15)));view.x=mx-(mx-view.x)*nz/view.z;view.y=my-(my-view.y)*nz/view.z;view.z=nz;draw()},{passive:false});
 
 function syncProps(){if(!sel.size)return;const f=[...sel][0];$('col').value=f.color;
- const g=[...sel].find(i=>i.t!=='text');if(g){$('lw').value=g.w;$('ds').value=g.dash||0}const t=[...sel].find(i=>i.t==='text');if(t)$('fs').value=t.size}
+ const g=[...sel].find(i=>i.t!=='text');if(g){$('lw').value=g.w/10;$('ds').value=g.dash||0}const t=[...sel].find(i=>i.t==='text');if(t)$('fs').value=t.size}
 $('col').onchange=()=>{if(sel.size){save();sel.forEach(i=>i.color=$('col').value)}draw()};
-$('lw').onchange=()=>{if(sel.size){save();sel.forEach(i=>{if(i.t!=='text')i.w=+$('lw').value})}draw()};
+$('lw').onchange=()=>{if(sel.size){save();sel.forEach(i=>{if(i.t!=='text')i.w=+$('lw').value*10})}draw()};
 $('ds').onchange=()=>{if(sel.size){save();sel.forEach(i=>{if(i.t!=='text')i.dash=+$('ds').value})}draw()};
 $('fs').onchange=()=>{if(sel.size){save();sel.forEach(i=>{if(i.t==='text')i.size=+$('fs').value})}draw()};
 
@@ -469,7 +482,7 @@ function eraseAt(d,c){const R=eraseR(),mode=$('em').value,whole=mode==='all',out
  if(changed){if(!d.saved){save();d.saved=true}items=out;sel.clear()}}
 function eraseStroke(d,to){const a=d.last,R=eraseR(),L=Math.hypot(to[0]-a[0],to[1]-a[1]),n=Math.max(1,Math.ceil(L/Math.max(R*.5,.2)));
  for(let i=1;i<=n;i++){const t=i/n;eraseAt(d,[a[0]+(to[0]-a[0])*t,a[1]+(to[1]-a[1])*t])}d.last=to}
-function setEs(v){v=Math.min(50,Math.max(.5,+v||4));$('es').value=v;$('er').value=Math.min(40,v);draw()}
+function setEs(v){v=Math.min(5,Math.max(.05,+v||.4));$('es').value=v;$('er').value=Math.min(4,v);draw()}
 $('er').oninput=()=>setEs($('er').value);$('es').onchange=()=>setEs($('es').value);
 document.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{setEs(b.dataset.es);setTool('erase')});
 $('sall').onclick=()=>{items.forEach(i=>sel.add(i));setTool('select')};
@@ -502,7 +515,7 @@ $('os').addEventListener('change',()=>{snapInfo=null;draw();msg('Ímã nos ponto
 new ResizeObserver(()=>{resize()}).observe($('wrap'));
 /* ===== Salvamento automático + projeto (.json) ===== */
 const AKEY='easy_croqui:auto';let autoT=null,dirtyAuto=false;
-const stateObj=()=>({app:'easy_croqui',v:1,sz:$('sz').value,or:$('or').value,col:$('col').value,lw:$('lw').value,fs:$('fs').value,sa:$('sa').value,ds:$('ds').value,items});
+const stateObj=()=>({app:'easy_croqui',v:2,sz:$('sz').value,or:$('or').value,col:$('col').value,lw:$('lw').value,fs:$('fs').value,sa:$('sa').value,ds:$('ds').value,items});
 const PKEY='easy_croqui:projects';let currentProjectId=null;
 function readProjects(){try{const p=JSON.parse(localStorage.getItem(PKEY)||'[]');return Array.isArray(p)?p:[]}catch(e){return[]}}
 function writeProjects(p){localStorage.setItem(PKEY,JSON.stringify(p))}
@@ -519,7 +532,7 @@ function loadState(o){if(!o||!Array.isArray(o.items))throw new Error('arquivo de
  const ok=o.items.filter(i=>i&&typeof i.t==='string'&&Array.isArray(i.p)&&i.p.every(q=>Array.isArray(q)&&q.length>=2&&isFinite(q[0])&&isFinite(q[1])));
  if(SZ[o.sz])$('sz').value=o.sz;if(o.or==='p'||o.or==='l')$('or').value=o.or;
  if(/^#[0-9a-f]{6}$/i.test(o.col||''))$('col').value=o.col;
- for(const[id,k]of[['lw','lw'],['fs','fs'],['sa','sa'],['ds','ds']])if(o[k]!==undefined&&isFinite(+o[k]))$(id).value=o[k];
+ for(const[id,k]of[['lw','lw'],['fs','fs'],['sa','sa'],['ds','ds']])if(o[k]!==undefined&&isFinite(+o[k]))$(id).value=id==='lw'?(o.v>=2?+o[k]:+o[k]/10):o[k];
  items=ok;undo=[];redo=[];sel.clear();pts=[];drag=null;commitText();fit();return ok.length}
 function restoreAuto(){try{const raw=localStorage.getItem(AKEY);if(!raw)return;const n=loadState(JSON.parse(raw));if(n)msg('Desenho anterior restaurado automaticamente ('+n+' itens).')}catch(e){}}
 $('newp').onclick=()=>{if(items.length&&!confirm('Começar um novo desenho? O desenho atual será apagado deste navegador.\n\nSe quiser guardar uma cópia, cancele e use "Salvar projeto" antes.'))return;
