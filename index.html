@@ -29,7 +29,7 @@ label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #pz.on{background:#e8a400;color:#000;border-color:#e8a400}
 #tabletActions{display:flex;align-items:center;gap:6px;padding:5px 8px;background:linear-gradient(90deg,#eaf2ff,#f7f9fc);border-bottom:1px solid #b9cce8;color:#17345c}
 #tabletActions .ta-title{font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
-#tabletActions button{font-weight:750;min-height:34px;padding:5px 11px;border-radius:7px;border:1px solid #9bb5d8;background:#fff;color:#17345c}
+#tabletActions button{font-weight:700;min-height:29px;padding:3px 8px;font-size:11px;border-radius:6px;border:1px solid #9bb5d8;background:#fff;color:#17345c}
 #tabletActions #fin{background:#167447;color:#fff;border-color:#167447}
 #tabletActions #esc{background:#fff1f0;color:#a32925;border-color:#e5aaa6}
 #tabletActions #pz{background:#fff4d6;color:#694900;border-color:#e6c36e}
@@ -39,15 +39,15 @@ label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .project-entry{display:flex;gap:3px;align-items:center;border:1px solid var(--bd);border-radius:8px;padding:3px;background:var(--bg)}
 .project-entry button{min-height:34px}.project-entry .project-open{font-weight:650}
 #projectName{width:170px;min-height:34px}
-@media(pointer:coarse){#tabletActions{padding:5px 8px;gap:6px;flex-wrap:nowrap}#tabletActions .ta-title{width:auto;font-size:10px}#tabletActions button{flex:0 1 auto;min-height:40px;font-size:13px;padding:5px 9px}#tabletActions .ta-help{display:none}#projectName{width:min(100%,260px)}.project-entry button{min-height:42px}}
+@media(pointer:coarse){#tabletActions{padding:3px 6px;gap:4px;flex-wrap:nowrap}#tabletActions .ta-title{width:auto;font-size:9px}#tabletActions button{flex:0 1 auto;min-height:31px;font-size:11px;padding:3px 6px}#tabletActions .ta-help{display:none}#projectName{width:min(100%,260px)}.project-entry button{min-height:42px}}
 #okt{position:absolute;display:none;z-index:6;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
-@media (pointer:coarse){button,select,input:not([type=checkbox]){min-height:38px;font-size:14px}button{padding:5px 10px}label{font-size:13px;min-height:36px}label.tg{padding:5px 9px}input[type=checkbox]{width:20px;height:20px}input[type=color]{width:40px;height:36px}#qa{gap:6px}.tb{min-height:48px;min-width:44px}.tb svg{width:19px;height:19px}}
+@media (pointer:coarse){button,select,input:not([type=checkbox]){min-height:34px;font-size:13px}button{padding:4px 8px}#qa button{min-height:24px;font-size:10px;padding:2px 5px}#tabletActions button{min-height:30px;font-size:10.5px;padding:3px 5px}label{font-size:13px;min-height:36px}label.tg{padding:5px 9px}input[type=checkbox]{width:20px;height:20px}input[type=color]{width:40px;height:36px}#qa{gap:6px}.tb{min-height:48px;min-width:44px}.tb svg{width:19px;height:19px}}
 
 #top{background:var(--bg);border-bottom:1px solid var(--bd);flex:none}
-#qa{display:flex;flex-wrap:wrap;gap:6px;padding:5px 8px;align-items:center}
+#qa{display:flex;flex-wrap:wrap;gap:4px;padding:4px 7px;align-items:center}#qa button{font-size:11px;padding:3px 6px;min-height:26px}#qa #un,#qa #re,#qa #copy,#qa #paste,#qa #de{font-size:10.5px;padding:2px 5px;min-height:24px}
 #tabletActions{flex:none}
 .sep{width:1px;align-self:stretch;background:var(--bd);margin:2px 4px}
-#tabs{display:flex;gap:2px;padding:2px 8px 0;overflow-x:auto;scrollbar-width:none}
+#tabs{display:flex;gap:2px;padding:2px 8px 0;overflow-x:auto;scrollbar-width:none;align-items:center}#tabs .tab{font-size:12px;padding:5px 11px}#rib.collapsed .pane{display:none}#tabs .tab.on::after{content:"";}
 .tab{border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:transparent;padding:7px 16px;font-weight:500;white-space:nowrap}
 .tab:hover{background:var(--bt)}
 .tab.on{border-bottom-color:var(--ac);color:var(--ac);background:var(--bt);font-weight:700}
@@ -59,7 +59,7 @@ label.tg.on,#mo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .gb{display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex:1}
 .gl{font-size:11px;opacity:.65;text-align:center;padding-top:4px;letter-spacing:.2px}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:48px;padding:3px 4px;border:1px solid transparent;background:transparent;font-size:10.5px}
-.tb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb:hover{background:var(--bg);border-color:var(--bd)}
 .tb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .flds{display:grid;grid-template-columns:auto auto;gap:5px 14px;align-items:center}
@@ -473,8 +473,8 @@ function setEs(v){v=Math.min(50,Math.max(.5,+v||4));$('es').value=v;$('er').valu
 $('er').oninput=()=>setEs($('er').value);$('es').onchange=()=>setEs($('es').value);
 document.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{setEs(b.dataset.es);setTool('erase')});
 $('sall').onclick=()=>{items.forEach(i=>sel.add(i));setTool('select')};
-function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function showTab(n){const rib=$('rib'),active=document.querySelector('.tab.on')?.dataset.tab;const collapse=active===n&&!rib.classList.contains('collapsed');document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===n;b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on&&!collapse))});document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));rib.classList.toggle('collapsed',collapse)}
+document.querySelectorAll('.tab').forEach(b=>{b.setAttribute('aria-expanded',b.classList.contains('on')?'true':'false');b.title='Toque novamente para minimizar ou selecione outra aba para expandir';b.onclick=()=>showTab(b.dataset.tab)});
 $('sni').addEventListener('change',()=>{snapInfo=null;msg('Encaixe na interseção (✕): '+($('sni').checked?'LIGADO':'DESLIGADO'))});
 $('snm').addEventListener('change',()=>{snapInfo=null;msg('Encaixe no meio da linha (▲): '+($('snm').checked?'LIGADO':'DESLIGADO'))});
 /* ===== Tablet / caneta e controles rápidos ===== */
